@@ -64,6 +64,7 @@ nav a.btn{padding:9px 18px}
 .kart p{margin:0;color:rgba(244,238,229,.8);font-size:16px}
 .kart ul{margin:4px 0 0;padding:0;list-style:none;font-size:15px;color:var(--altin)}
 .kart li::before{content:"— "}
+.klink{margin-top:auto;padding-top:8px;color:var(--altin);font-size:15px;text-underline-offset:4px}
 .not{margin-top:28px;font-size:15px;color:rgba(244,238,229,.7)}
 /* anket */
 .anket{padding:80px 0}
@@ -126,7 +127,7 @@ footer a{color:var(--altin)}
 <section class="koyu" id="hizmetler"><div class="w">
   <div class="baslik">
     <h2>Öne çıkan ritüeller</h2>
-    <p>Müşterilerimizin en çok tercih ettiği uygulamalar ve kadınlara özel akşam programımız. Süreler seans içindeki net uygulama süresidir.</p>
+    <p>Müşterilerimizin en çok tercih ettiği uygulamalar ve kadınlara özel akşam alanımız. Süreler seans içindeki net uygulama süresidir.</p>
   </div>
   <div class="kartlar" id="kartlar"></div>
   <p class="not">Size en uygun uygulamayı birlikte seçelim: aşağıdaki kısa anketi doldurun ya da WhatsApp'tan yazın.</p>
@@ -178,10 +179,10 @@ const hizmetler=[
   {ad:"Klasik Masaj",sure:"70 dk",t:"Sıcak taş destekli, lenfatik etkili, bütün bedene yayılan rahatlatıcı masaj.",m:["Ödem ve ağırlık hissi","Bedensel yenilenme"]},
   {ad:"Klasik Cilt Bakımı",sure:"70–90 dk",t:"Tüm yüz, boyun ve dekolte bakımı; lifting masajıyla tamamlanır.",m:["Temiz, aydınlık bir cilt","Sıkılaşma hissi"]},
   {ad:"Casmara Lifting",sure:"70 dk",t:"Casmara ürünleriyle uygulanan, ürünlü masajla desteklenen lüks lifting bakımı.",m:["Sıkılaşma ve canlılık","Özel günler öncesi"]},
-  {ad:"Kadınlara Özel Akşam Grubu",sure:"3–4 kişi",t:"Akşam saatlerinde 3–4 kişilik kadın grubunuza özel masaj ve ikramlı event programı. Doğum günü, kutlama ya da sadece arkadaşlarla bir akşam.",m:["Masaj ve ikramlar","Size özel kapalı program"]}
+  {ad:"3 Saatliğine Kadınlara Özel Alan",sure:"3 saat · 3–4 kişi",t:"Özel bahçeli bir ev ortamında, akşam saatlerinde yalnızca sizin kadın grubunuza ayrılan bir alan: masaj, dinlenme, film, müzik ve ikramlar. Hafta içi her akşam yalnızca bir grup ağırlanır. Süre isteğe göre belirlenir; programınızı birlikte konuşalım.",m:["Masaj, film, müzik ve ikramlar","Hafta içi her akşam tek grup"],link:["Akşam programı için WhatsApp'tan yazın","https://wa.me/905425406842?text="+encodeURIComponent("Merhaba, 3 saatlik kadınlara özel akşam programı hakkında bilgi almak istiyorum.")]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById('kartlar').innerHTML=hizmetler.map(h=>`<article class="kart"><div class="ust"><h3>${esc(h.ad)}</h3><span class="sure${h.sure.startsWith('?')?' eksik':''}">${esc(h.sure)}</span></div><p>${esc(h.t)}</p><ul>${h.m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+document.getElementById('kartlar').innerHTML=hizmetler.map(h=>`<article class="kart"><div class="ust"><h3>${esc(h.ad)}</h3><span class="sure${h.sure.startsWith('?')?' eksik':''}">${esc(h.sure)}</span></div><p>${esc(h.t)}</p><ul>${h.m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${h.link?`<a class="klink" href="${esc(h.link[1])}" target="_blank" rel="noopener">${esc(h.link[0])} →</a>`:''}</article>`).join('');
 
 const sorular=[
   {id:"sorun",s:"Sizi en çok ne rahatsız ediyor?",a:"Birden fazla seçebilirsiniz",cok:true,o:["Yüzde sarkma, yorgun görünüm","Çene gerginliği, diş sıkma","Sırt, boyun, omuz ağrısı","Stres, uykusuzluk","Ödem, şişkinlik","Cilt matlığı, gözenekler","Sadece kendime vakit ayırmak istiyorum"]},
