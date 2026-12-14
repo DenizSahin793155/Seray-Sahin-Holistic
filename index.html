@@ -64,6 +64,10 @@ nav a.btn{padding:9px 18px}
 .kart p{margin:0;color:rgba(244,238,229,.8);font-size:16px}
 .kart ul{margin:4px 0 0;padding:0;list-style:none;font-size:15px;color:var(--altin)}
 .kart li::before{content:"— "}
+.kart.genis{grid-column:1/-1;background:rgba(217,195,154,.1);border-color:rgba(217,195,154,.6)}
+.kart.genis p{max-width:46em}
+.kart.genis h3{font-size:34px}
+.kart .ust{flex-wrap:wrap}
 .klink{margin-top:auto;padding-top:8px;color:var(--altin);font-size:15px;text-underline-offset:4px}
 .not{margin-top:28px;font-size:15px;color:rgba(244,238,229,.7)}
 /* anket */
@@ -182,7 +186,7 @@ const hizmetler=[
   {ad:"3 Saatliğine Kadınlara Özel Alan",sure:"3 saat · 3–4 kişi",t:"Özel bahçeli bir ev ortamında, akşam saatlerinde yalnızca sizin kadın grubunuza ayrılan bir alan: masaj, dinlenme, film, müzik ve ikramlar. Hafta içi her akşam yalnızca bir grup ağırlanır. Süre isteğe göre belirlenir; programınızı birlikte konuşalım.",m:["Masaj, film, müzik ve ikramlar","Hafta içi her akşam tek grup"],link:["Akşam programı için WhatsApp'tan yazın","https://wa.me/905425406842?text="+encodeURIComponent("Merhaba, 3 saatlik kadınlara özel akşam programı hakkında bilgi almak istiyorum.")]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById('kartlar').innerHTML=hizmetler.map(h=>`<article class="kart"><div class="ust"><h3>${esc(h.ad)}</h3><span class="sure${h.sure.startsWith('?')?' eksik':''}">${esc(h.sure)}</span></div><p>${esc(h.t)}</p><ul>${h.m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${h.link?`<a class="klink" href="${esc(h.link[1])}" target="_blank" rel="noopener">${esc(h.link[0])} →</a>`:''}</article>`).join('');
+document.getElementById('kartlar').innerHTML=hizmetler.map(h=>`<article class="kart${h.link?' genis':''}"><div class="ust"><h3>${esc(h.ad)}</h3><span class="sure${h.sure.startsWith('?')?' eksik':''}">${esc(h.sure)}</span></div><p>${esc(h.t)}</p><ul>${h.m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${h.link?`<a class="klink" href="${esc(h.link[1])}" target="_blank" rel="noopener">${esc(h.link[0])} →</a>`:''}</article>`).join('');
 
 const sorular=[
   {id:"sorun",s:"Sizi en çok ne rahatsız ediyor?",a:"Birden fazla seçebilirsiniz",cok:true,o:["Yüzde sarkma, yorgun görünüm","Çene gerginliği, diş sıkma","Sırt, boyun, omuz ağrısı","Stres, uykusuzluk","Ödem, şişkinlik","Cilt matlığı, gözenekler","Sadece kendime vakit ayırmak istiyorum"]},
