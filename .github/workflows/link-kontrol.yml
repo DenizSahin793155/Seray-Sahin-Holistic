@@ -1,0 +1,38 @@
+name: Link ve QR kontrolu
+
+on:
+  schedule:
+    - cron: "0 6 * * *"   # her gun 09:00 (Turkiye saati)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sayfa aciliyor mu?
+        run: |
+          URL="https://denizsahin793155.github.io/Seray-Sahin-Holistic/"
+          for i in 1 2 3; do
+            KOD=$(curl -s -o sayfa.html -w '%{http_code}' -L "$URL")
+            if [ "$KOD" = "200" ] && grep -q "Seray Şahin Holistic" sayfa.html; then
+              echo "Sayfa calisiyor ($KOD)"; exit 0
+            fi
+            echo "Deneme $i basarisiz (kod $KOD), 60 sn sonra tekrar"; sleep 60
+          done
+          echo "::error::Sayfa acilmiyor! QR kod calismayabilir."; exit 1
+
+      - name: Ayda bir kayit (GitHub zamanlanmis kontrolu kapatmasin diye)
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date -u +%d)" = "01" ]; then
+            git clone --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" repo
+            cd repo
+            date -u +"Son aylik kontrol: %Y-%m-%d" > son-kontrol.txt
+            git config user.name "link-kontrol"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add son-kontrol.txt
+            git commit -m "Aylik link kontrolu" && git push
+          fi
