@@ -94,7 +94,7 @@ legend small{display:block;font:300 14px Jost,sans-serif;color:var(--soft);margi
 label.ch{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border:1px solid rgba(63,70,54,.28);border-radius:999px;cursor:pointer;font-size:15px;transition:all .15s;user-select:none}
 label.ch input{position:absolute;opacity:0;pointer-events:none}
 label.ch:has(input:checked){background:var(--zeytin);border-color:var(--zeytin);color:var(--krem)}
-input[type=text],textarea{width:100%;font:300 16px Jost,sans-serif;padding:12px 14px;border:1px solid rgba(63,70,54,.28);border-radius:12px;background:var(--krem);color:var(--ink);margin-top:10px}
+input[type=text],input[type=tel],textarea{width:100%;font:300 16px Jost,sans-serif;padding:12px 14px;border:1px solid rgba(63,70,54,.28);border-radius:12px;background:var(--krem);color:var(--ink);margin-top:10px}
 textarea{min-height:96px;resize:vertical}
 .gonder{display:grid;gap:10px}
 .gonder small{font-size:14px;color:var(--soft)}
@@ -174,6 +174,11 @@ footer a{color:var(--altin)}
       <legend><span data-t="adL">Adınız</span> <small data-t="adS">İsteğe bağlı</small></legend>
       <input type="text" id="ad" autocomplete="given-name">
     </fieldset>
+    <fieldset>
+      <legend><span data-t="telL">Telefon numaranız</span> <small data-t="telS">İsteğe bağlı, size dönüş yapabilmemiz için</small></legend>
+      <input type="tel" id="tel" autocomplete="tel" inputmode="tel">
+    </fieldset>
+    <input type="text" id="web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <div class="gonder">
       <div class="hata" id="hata" role="alert"></div>
       <a class="btn" id="gonderBtn" href="https://wa.me/905425406842" target="_blank" rel="noopener" data-t="gonder">Cevaplarımı WhatsApp ile gönder</a>
@@ -208,6 +213,8 @@ footer a{color:var(--altin)}
 <script>
 {
 const WA="https://wa.me/905425406842";
+const TABLO=""; // Google E-Tablolar web uygulamasi adresi
+const kaynak=(()=>{try{const k=new URLSearchParams(location.search).get('k');if(k)return k.slice(0,20);}catch(e){}const r=document.referrer||'';return /instagram/i.test(r)?'ig':/whatsapp|wa\.me/i.test(r)?'whatsapp':/google/i.test(r)?'google':r?'diger':'direkt';})();
 const T={
 tr:{navH:"Hizmetler",navA:"Anket",navI:"İletişim",navR:"Randevu al",
  h1:"Kendinize ayırdığınız <em>en güzel</em> saat.",
@@ -221,7 +228,7 @@ tr:{navH:"Hizmetler",navA:"Anket",navI:"İletişim",navR:"Randevu al",
  gonder:"Cevaplarımı WhatsApp ile gönder",ipucu:"WhatsApp açılır, cevaplarınız mesaj olarak hazır gelir; sadece “Gönder”e basmanız yeterli. WhatsApp: 0542 540 68 42",
  tesekkur:"Teşekkür ederiz! WhatsApp'ta mesajı göndermeyi unutmayın; size en kısa sürede dönüş yapacağız.",hata:"Lütfen en az bir soruyu cevaplayın.",
  adres:"Adres",harita:"Haritada aç",randevu:"Randevu",takvim:"Online randevu takvimi",tel:"WhatsApp ve telefon:",no:"0542 540 68 42",saatB:"Çalışma saatleri",kadin:"Yalnızca kadın danışanlara hizmet verilir.",slogan:"Şifa · Denge · Arınma",webB:"Web sitesi",webP:"Tüm hizmetler ve detaylar",
- coklu:"Birden fazla seçebilirsiniz",msgBas:"Merhaba, sayfanızdaki anketi doldurdum:",msgSoru:"Sorum:",msgAd:"Adım:",
+ coklu:"Birden fazla seçebilirsiniz",msgBas:"Merhaba, sayfanızdaki anketi doldurdum:",msgSoru:"Sorum:",msgAd:"Adım:",msgTel:"Telefonum:",telL:"Telefon numaranız",telS:"İsteğe bağlı, size dönüş yapabilmemiz için",
  hz:[
   ["Bukkal Masaj","70–80 dk","Ağız içinden ve dışından uygulanan, yüz kaslarını derinden çalıştıran özel masaj.",["Çene ve yüz gerginliği","Daha belirgin yüz hatları"]],
   ["Head Spa Ritual","60 dk","Saç derisi, boyun ve omuzlara odaklanan, zihni de dinlendiren arınma ritüeli.",["Stres ve baş bölgesi gerginliği","Derin rahatlama"]],
@@ -252,7 +259,7 @@ en:{navH:"Treatments",navA:"Survey",navI:"Contact",navR:"Book now",
  gonder:"Send my answers via WhatsApp",ipucu:"WhatsApp opens with your answers ready as a message; just tap “Send”. WhatsApp: +90 542 540 68 42",
  tesekkur:"Thank you! Don't forget to send the message in WhatsApp; we'll get back to you soon.",hata:"Please answer at least one question.",
  adres:"Address",harita:"Open in maps",randevu:"Booking",takvim:"Online booking calendar",tel:"WhatsApp and phone:",no:"+90 542 540 68 42",saatB:"Opening hours",kadin:"We serve women only.",slogan:"Healing · Balance · Purification",webB:"Website",webP:"All treatments and details",
- coklu:"You can choose more than one",msgBas:"Hello, I filled in the survey on your page:",msgSoru:"My question:",msgAd:"My name:",
+ coklu:"You can choose more than one",msgBas:"Hello, I filled in the survey on your page:",msgSoru:"My question:",msgAd:"My name:",msgTel:"My phone:",telL:"Your phone number",telS:"Optional, so we can get back to you",
  hz:[
   ["Buccal Massage","70–80 min","A special facial massage applied from inside and outside the mouth, working the facial muscles deeply.",["Jaw and facial tension","More defined facial contours"]],
   ["Head Spa Ritual","60 min","A cleansing ritual for the scalp, neck and shoulders that also lets the mind rest.",["Stress and head tension","Deep relaxation"]],
@@ -283,7 +290,7 @@ ru:{navH:"Услуги",navA:"Опрос",navI:"Контакты",navR:"Запи
  gonder:"Отправить ответы в WhatsApp",ipucu:"Откроется WhatsApp с готовым сообщением — просто нажмите «Отправить». WhatsApp: +90 542 540 68 42",
  tesekkur:"Спасибо! Не забудьте отправить сообщение в WhatsApp — мы скоро с вами свяжемся.",hata:"Пожалуйста, ответьте хотя бы на один вопрос.",
  adres:"Адрес",harita:"Открыть на карте",randevu:"Запись",takvim:"Онлайн-запись",tel:"WhatsApp и телефон:",no:"+90 542 540 68 42",saatB:"Часы работы",kadin:"Мы принимаем только женщин.",slogan:"Исцеление · Баланс · Очищение",webB:"Сайт",webP:"Все услуги и подробности",
- coklu:"Можно выбрать несколько вариантов",msgBas:"Здравствуйте, я заполнила опрос на вашей странице:",msgSoru:"Мой вопрос:",msgAd:"Меня зовут:",
+ coklu:"Можно выбрать несколько вариантов",msgBas:"Здравствуйте, я заполнила опрос на вашей странице:",msgSoru:"Мой вопрос:",msgAd:"Меня зовут:",msgTel:"Мой телефон:",telL:"Ваш номер телефона",telS:"Необязательно, чтобы мы могли с вами связаться",
  hz:[
   ["Буккальный массаж","70–80 мин","Особый массаж лица изнутри и снаружи полости рта, глубоко прорабатывающий мышцы лица.",["Напряжение в челюсти и лице","Более чёткий овал лица"]],
   ["Ритуал Head Spa","60 мин","Очищающий ритуал для кожи головы, шеи и плеч, который также дарит отдых разуму.",["Стресс и напряжение в голове","Глубокое расслабление"]],
@@ -316,8 +323,19 @@ function mesaj(){
   }
   const soru=document.getElementById('soru').value.trim(),ad=document.getElementById('ad').value.trim();
   if(soru){dolu++;satir.push(`• ${d.msgSoru} ${soru}`);}
-  if(ad)satir.push("",`${d.msgAd} ${ad}`);
+  const tel=document.getElementById('tel').value.trim();
+  if(ad||tel)satir.push("");
+  if(ad)satir.push(`${d.msgAd} ${ad}`);
+  if(tel)satir.push(`${d.msgTel} ${tel}`);
   return {dolu,metin:satir.join('\n')};
+}
+let kaydedildi='';
+function kaydet(){
+  if(!TABLO.startsWith('https://'))return;
+  const tr=T.tr,v={dil:L.toUpperCase(),kaynak,web:document.getElementById('web').value,ad:document.getElementById('ad').value.trim(),tel:document.getElementById('tel').value.trim(),soru:document.getElementById('soru').value.trim()};
+  for(const [id] of QS){const o=opts(tr,id);v[id]=[...form.querySelectorAll(`input[name="${id}"]:checked`)].map(i=>o[+i.dataset.i]).join(', ');}
+  const j=JSON.stringify(v);if(j===kaydedildi)return;kaydedildi=j;
+  try{fetch(TABLO,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:j}).catch(()=>{});}catch(e){}
 }
 function guncelle(){btn.href=WA+"?text="+encodeURIComponent(mesaj().metin);}
 
@@ -339,7 +357,7 @@ form.addEventListener('input',()=>{hata.textContent='';guncelle();});
 form.addEventListener('submit',e=>e.preventDefault());
 btn.addEventListener('click',e=>{
   if(!mesaj().dolu){e.preventDefault();hata.textContent=T[L].hata;return;}
-  guncelle();document.getElementById('tesekkur').classList.add('ac');
+  guncelle();kaydet();document.getElementById('tesekkur').classList.add('ac');
 });
 let ilk='tr';
 try{ilk=localStorage.getItem('dil')||''}catch(e){ilk=''}
