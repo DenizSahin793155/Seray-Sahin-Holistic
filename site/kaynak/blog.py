@@ -73,7 +73,7 @@ def sayfa(f, b, g, o, govde):
 <meta name="description" content="{html.escape(o)}">
 <meta property="og:title" content="{html.escape(b)}">
 <meta property="og:description" content="{html.escape(o)}">
-<meta property="og:image" content="../img/{g}.webp">
+<meta property="og:image" content="https://seraysahin.com/img/{g}.webp">
 <link rel="icon" href="../img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
