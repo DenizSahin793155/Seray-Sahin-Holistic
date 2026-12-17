@@ -114,7 +114,7 @@ tr:{navRl:"Reels",navY:"Güzel Sözleriniz",navB:"Blog",navS:"SSS",
  haritaB:"Konum",
  ss:[
   ["Fiyat bilgisini nasıl alabilirim?","Her uygulamayı ve seans planını kişiye göre hazırlıyoruz. Sayfadaki 1 dakikalık anketi doldurun ya da WhatsApp'tan yazın; ihtiyacınızı dinledikten sonra size en uygun paketi ve fiyatını iletelim."],
-  ["Seanslar ne kadar sürüyor?","Bukkal Masaj 70–80 dk, Derin Doku Masajı 70–80 dk, Klasik Vücut Terapisi 70 dk, Klasik Cilt Bakımı 70–90 dk, Casmara Lüks Lifting Masajı 70 dk, Head Spa Ritüeli 60 dk, Sırt ve Boyun Cilt Bakımı 60 dk, Bacak ve Ayak Bakım Terapisi 45 dk. Süreler net uygulama süresidir."],
+  ["Seanslar ne kadar sürüyor?","Bukkal Masaj 70–80 dk, Derin Doku Masajı 70–80 dk, Klasik Vücut Terapisi 70 dk, Klasik Cilt Bakımı 70–90 dk, Casmara Lüks Lifting Masajı 70 dk, Head Spa Ritüeli 60 dk, Sırt ve Boyun Cilt Bakımı 60 dk, Bacak ve Ayak Bakım Terapisi 70–80 dk. Süreler net uygulama süresidir."],
   ["Kaç seans gerekir?","Kişiye ve ihtiyaca göre değişir. Bukkal masajda genellikle 4 seanslık bir planla başlıyoruz. İlk seansta ihtiyacınızı birlikte değerlendirir, size uygun planı öneririz."],
   ["Diş sıkma ve çene gerginliğine iyi gelir mi?","Bukkal masaj, çene ve yüz kaslarındaki gerginlik hissini yumuşatmaya odaklanır. Diş sıkma şikâyetiyle gelen pek çok danışanımız seans sonrası rahatladığını paylaşıyor. Tıbbi bir tedavi değildir; ciddi şikâyetlerde diş hekiminize de danışmanızı öneririz."],
   ["Ağız içi uygulamada eldiven kullanılıyor mu?","Evet. Ağız içinden yapılan tüm uygulamalarda her danışan için yeni, tek kullanımlık eldiven kullanılır."],
@@ -138,7 +138,7 @@ en:{navRl:"Reels",navY:"Kind Words",navB:"Blog",navS:"FAQ",
  haritaB:"Location",
  ss:[
   ["How can I find out the price?","Every treatment and session plan is tailored to you. Fill in the 1-minute survey on this page or message us on WhatsApp; once we understand your needs, we will send you the best package and its price."],
-  ["How long are the sessions?","Buccal Massage 70–80 min, Deep Tissue Massage 70–80 min, Classic Body Therapy 70 min, Classic Facial 70–90 min, Casmara Luxury Lifting Massage 70 min, Head Spa Ritual 60 min, Back and Neck Skin Care 60 min, Leg and Foot Care Therapy 45 min. These are actual treatment times."],
+  ["How long are the sessions?","Buccal Massage 70–80 min, Deep Tissue Massage 70–80 min, Classic Body Therapy 70 min, Classic Facial 70–90 min, Casmara Luxury Lifting Massage 70 min, Head Spa Ritual 60 min, Back and Neck Skin Care 60 min, Leg and Foot Care Therapy 70–80 min. These are actual treatment times."],
   ["How many sessions do I need?","It depends on you and your needs. For buccal massage we usually start with a 4-session plan. In the first session we assess your needs together and suggest the right plan."],
   ["Does it help with teeth clenching and jaw tension?","Buccal massage focuses on softening the feeling of tension in the jaw and facial muscles. Many guests who come with teeth clenching tell us they feel relaxed afterwards. It is not a medical treatment; for serious complaints please also consult your dentist."],
   ["Do you use gloves for the intraoral work?","Yes. A new, single-use pair of gloves is used for every guest in all treatments done inside the mouth."],
@@ -162,7 +162,7 @@ ru:{navRl:"Reels",navY:"Отзывы",navB:"Блог",navS:"Вопросы",
  haritaB:"Как нас найти",
  ss:[
   ["Как узнать цену?","Каждую процедуру и план сеансов мы подбираем индивидуально. Заполните опрос на 1 минуту на этой странице или напишите нам в WhatsApp; узнав ваши потребности, мы пришлём подходящий пакет и его стоимость."],
-  ["Сколько длятся сеансы?","Буккальный массаж 70–80 мин, глубокий массаж тканей 70–80 мин, классическая терапия тела 70 мин, классический уход за лицом 70–90 мин, лифтинг-массаж Casmara 70 мин, ритуал Head Spa 60 мин, уход за кожей спины и шеи 60 мин, уход за ногами и стопами 45 мин. Указано чистое время процедуры."],
+  ["Сколько длятся сеансы?","Буккальный массаж 70–80 мин, глубокий массаж тканей 70–80 мин, классическая терапия тела 70 мин, классический уход за лицом 70–90 мин, лифтинг-массаж Casmara 70 мин, ритуал Head Spa 60 мин, уход за кожей спины и шеи 60 мин, уход за ногами и стопами 70–80 мин. Указано чистое время процедуры."],
   ["Сколько сеансов нужно?","Зависит от вас и ваших задач. Буккальный массаж мы обычно начинаем с плана из 4 сеансов. На первом сеансе мы вместе оцениваем ваши потребности и предлагаем подходящий план."],
   ["Помогает ли при сжатии зубов и напряжении челюсти?","Буккальный массаж направлен на смягчение ощущения напряжения в мышцах челюсти и лица. Многие гостьи, пришедшие с привычкой сжимать зубы, рассказывают, что после сеанса чувствуют расслабление. Это не медицинское лечение; при серьёзных жалобах обратитесь также к стоматологу."],
   ["Используете ли вы перчатки при работе во рту?","Да. Для каждой гостьи используются новые одноразовые перчатки во всех процедурах, выполняемых внутри полости рта."],
@@ -176,9 +176,9 @@ ru:{navRl:"Reels",navY:"Отзывы",navB:"Блог",navS:"Вопросы",
  ]}
 };
 const EKHZ={
-tr:[["Sırt ve Boyun Cilt Bakımı","60 dk","Sırt ve boyun cildini arındıran; temizlik, peeling ve maskeyle ilerleyen özel bakım.",["Daha pürüzsüz bir sırt cildi","Gözenek temizliği"]],["Bacak ve Ayak Bakım Terapisi","45 dk","Gün boyu yükü taşıyan bacak ve ayaklara ritmik, rahatlatıcı dokunuşlar.",["Ağırlık ve yorgunluk hissi","Hafiflik ve ferahlık"]]],
-en:[["Back and Neck Skin Care","60 min","A purifying treatment for the skin of the back and neck, with cleansing, exfoliation and a mask.",["Smoother back skin","Clearer pores"]],["Leg and Foot Care Therapy","45 min","Rhythmic, soothing strokes for the legs and feet that carry you all day.",["Heaviness and tiredness","Lightness and freshness"]]],
-ru:[["Уход за кожей спины и шеи","60 мин","Очищающий уход за кожей спины и шеи: очищение, пилинг и маска.",["Более гладкая кожа спины","Очищение пор"]],["Терапия для ног и стоп","45 мин","Ритмичные расслабляющие движения для ног и стоп, которые весь день несут нагрузку.",["Тяжесть и усталость","Лёгкость и свежесть"]]]
+tr:[["Sırt ve Boyun Cilt Bakımı","60 dk","Sırt ve boyun cildini arındıran; temizlik, peeling ve maskeyle ilerleyen özel bakım.",["Daha pürüzsüz bir sırt cildi","Gözenek temizliği"]],["Bacak ve Ayak Bakım Terapisi","70–80 dk","Gün boyu yükü taşıyan bacak ve ayaklara ritmik, rahatlatıcı dokunuşlar.",["Ağırlık ve yorgunluk hissi","Hafiflik ve ferahlık"]]],
+en:[["Back and Neck Skin Care","60 min","A purifying treatment for the skin of the back and neck, with cleansing, exfoliation and a mask.",["Smoother back skin","Clearer pores"]],["Leg and Foot Care Therapy","70–80 min","Rhythmic, soothing strokes for the legs and feet that carry you all day.",["Heaviness and tiredness","Lightness and freshness"]]],
+ru:[["Уход за кожей спины и шеи","60 мин","Очищающий уход за кожей спины и шеи: очищение, пилинг и маска.",["Более гладкая кожа спины","Очищение пор"]],["Терапия для ног и стоп","70–80 мин","Ритмичные расслабляющие движения для ног и стоп, которые весь день несут нагрузку.",["Тяжесть и усталость","Лёгкость и свежесть"]]]
 };
 // Hizmet kartlarinin gorselleri (sirayla)
 const HZIMG=["bukkal","headspa","vucut","vucut","cilt","casmara","sirt","bacak"];
