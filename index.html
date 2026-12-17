@@ -129,6 +129,10 @@ footer a{color:var(--altin)}
  .w{padding:0 16px}
 }
 @media(max-width:350px){nav a.ig[href*="seraysahin.com"]{display:none!important}}
+.btn .tik{margin-right:8px;flex:none}
+.cta .btn .tik{animation:tik 2.4s ease-in-out infinite}
+@keyframes tik{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-3px)}90%{transform:translateY(1px)}}
+@media(prefers-reduced-motion:reduce){.cta .btn .tik{animation:none}}
 </style>
 </head>
 <body>
@@ -148,8 +152,8 @@ footer a{color:var(--altin)}
     <h1 data-h="h1">Kendinize ayırdığınız <em>en güzel</em> saat.</h1>
     <p data-t="heroP">Bukkal masajdan Head Spa ritüeline, yüzünüzü, bedeninizi ve zihninizi birlikte ele alan seanslar. Acele yok; her seansın süresi baştan belli, zaman tamamen size ait.</p>
     <div class="cta">
-      <a class="btn" href="#randevu" data-t="cta1">Online randevu al</a>
-      <a class="btn ac" href="#anket" data-t="cta2">Kısa anketi doldur</a>
+      <a class="btn" href="#randevu"><svg class="tik" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 9.5a1.5 1.5 0 0 1 3 0V11"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-.6a5 5 0 0 1-4-2l-2.6-3.5a1.5 1.5 0 0 1 2.3-1.9L9 14"/><path d="M5.5 4.5 4 3M9 2.5V1M12.5 4.5 14 3"/></svg><span data-t="cta1">Online randevu al</span></a>
+      <a class="btn ac" href="#anket"><svg class="tik" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 9.5a1.5 1.5 0 0 1 3 0V11"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-.6a5 5 0 0 1-4-2l-2.6-3.5a1.5 1.5 0 0 1 2.3-1.9L9 14"/><path d="M5.5 4.5 4 3M9 2.5V1M12.5 4.5 14 3"/></svg><span data-t="cta2">Hizmetlerim &amp; Sen</span></a>
     </div>
     <div class="rozet"><span data-t="r1">Yalnızca kadınlara özel</span><span data-t="r2">10:00–18:00 arası seanslar</span><span data-t="r3">İki ayrı seans odası</span></div>
     <p class="oda" data-h="oda"><b>İki ayrı oda, aynı saat.</b> Arkadaşınız, anneniz ya da kardeşinizle birlikte gelin: biriniz klasik vücut masajını alırken aynı anda Derin Doku Masajı, Bukkal Masaj, Head Spa, Klasik Masaj, Cilt ve Sırt Bakımları ya da Casmara Lifting uygulamalarından birini alabilirsiniz.</p>
@@ -232,7 +236,7 @@ tr:{rvE:"İki oda · iki takvim",rvB:"Online randevu",rvP:"İki ayrı seans odam
  navH:"Hizmetler",navA:"Anket",navI:"İletişim",navR:"Randevu al",
  h1:"Kendinize ayırdığınız <em>en güzel</em> saat.",
  heroP:"Bukkal masajdan Head Spa ritüeline, yüzünüzü, bedeninizi ve zihninizi birlikte ele alan seanslar. Acele yok; her seansın süresi baştan belli, zaman tamamen size ait.",
- cta1:"Online randevu al",cta2:"Kısa anketi doldur",r1:"Yalnızca kadınlara özel",r2:"10:00–18:00 arası seanslar",r3:"İki ayrı seans odası",
+ cta1:"Online randevu al",cta2:"Hizmetlerim & Sen",r1:"Yalnızca kadınlara özel",r2:"10:00–18:00 arası seanslar",r3:"İki ayrı seans odası",
  oda:"<b>İki ayrı oda, aynı saat.</b> Arkadaşınız, anneniz ya da kardeşinizle birlikte gelin: biriniz klasik vücut masajını alırken aynı anda Derin Doku Masajı, Bukkal Masaj, Head Spa, Klasik Masaj, Cilt ve Sırt Bakımları ya da Casmara Lifting uygulamalarından birini alabilirsiniz.",
  hzB:"Öne çıkan ritüeller",hzP:"Müşterilerimizin en çok tercih ettiği uygulamalar ve kadınlara özel akşam alanımız. Süreler seans içindeki net uygulama süresidir.",
  not:"Size en uygun uygulamayı birlikte seçelim: yukarıdaki kısa anketi doldurun ya da WhatsApp'tan yazın.",
@@ -265,7 +269,7 @@ en:{rvE:"Two rooms · two calendars",rvB:"Online booking",rvP:"We have two separ
  navH:"Treatments",navA:"Survey",navI:"Contact",navR:"Book now",
  h1:"The <em>most beautiful</em> hour you give yourself.",
  heroP:"From buccal massage to the Head Spa ritual, sessions that care for your face, body and mind together. No rush: the length of every session is clear from the start, and the time is entirely yours.",
- cta1:"Book online",cta2:"Take the short survey",r1:"Women only",r2:"Sessions 10:00–18:00",r3:"Two separate treatment rooms",
+ cta1:"Book online",cta2:"My Treatments & You",r1:"Women only",r2:"Sessions 10:00–18:00",r3:"Two separate treatment rooms",
  oda:"<b>Two rooms, same time.</b> Come with a friend, your mother or your sister: while one of you enjoys a classic body massage, Deep Tissue Massage, Buccal Massage, Head Spa, Classic Massage, Facial and Back Treatments or Casmara Lifting can be enjoyed at the same time.",
  hzB:"Signature rituals",hzP:"Our guests' favourite treatments and our women-only evening space. Durations show the actual treatment time.",
  not:"Let's choose the right treatment for you together: fill in the short survey above or message us on WhatsApp.",
@@ -298,7 +302,7 @@ ru:{rvE:"Две комнаты · два календаря",rvB:"Онлайн-�
  navH:"Услуги",navA:"Опрос",navI:"Контакты",navR:"Записаться",
  h1:"<em>Самый прекрасный</em> час, который вы дарите себе.",
  heroP:"От буккального массажа до ритуала Head Spa — сеансы, в которых забота о лице, теле и душе соединяется вместе. Без спешки: продолжительность каждого сеанса известна заранее, и это время принадлежит только вам.",
- cta1:"Записаться онлайн",cta2:"Пройти короткий опрос",r1:"Только для женщин",r2:"Сеансы с 10:00 до 18:00",r3:"Два отдельных кабинета",
+ cta1:"Записаться онлайн",cta2:"Мои процедуры и вы",r1:"Только для женщин",r2:"Сеансы с 10:00 до 18:00",r3:"Два отдельных кабинета",
  oda:"<b>Два кабинета, одно время.</b> Приходите вместе с подругой, мамой или сестрой: пока одна из вас наслаждается классическим массажем тела, в это же время можно получить глубокий массаж тканей, буккальный массаж, Head Spa, классический массаж, уход за лицом и спиной или лифтинг Casmara.",
  hzB:"Избранные ритуалы",hzP:"Самые любимые процедуры наших гостей и наше вечернее пространство только для женщин. Указано чистое время процедуры.",
  not:"Давайте вместе подберём подходящую вам процедуру: заполните короткий опрос выше или напишите нам в WhatsApp.",
