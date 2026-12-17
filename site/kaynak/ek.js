@@ -79,7 +79,7 @@ en:[["Back and Neck Skin Care","60 min","A purifying treatment for the skin of t
 ru:[["Уход за кожей спины и шеи","60 мин","Очищающий уход за кожей спины и шеи: очищение, пилинг и маска.",["Более гладкая кожа спины","Очищение пор"]],["Терапия для ног и стоп","45 мин","Ритмичные расслабляющие движения для ног и стоп, которые весь день несут нагрузку.",["Тяжесть и усталость","Лёгкость и свежесть"]]]
 };
 // Hizmet kartlarinin gorselleri (sirayla)
-const HZIMG=["bukkal","headspa","derin-doku","sicak-tas","cilt","lifting","boyun","rituel"];
+const HZIMG=["bukkal","headspa","vucut","vucut","cilt","casmara","sirt","bacak"];
 // Gercek mesajlar (isimler paylasilmaz). [metin, kaynak, Seray'in cevabi]
 const YS=[
  ["Az önce Seray Hanım ile seanstan çıktım. Bu ikinci seansımızdı ve diş sıkma problemi ile uzun yıllardır mücadele eden biri olarak kendimi çok rahatlamış ve sakinleşmiş hissediyorum. Bu işi severek yaptığı her halinden belli oluyor. Yeni seansı sabırsızlıkla bekliyorum. 🌺","Instagram yorumu · Temmuz 2026","Çok teşekkür ederiz güzel düşünceleriniz için 🌿 Yolculuğunuza eşlik etmek ve kendinizi daha iyi hissetmenize katkı sağlayabilmek bizim için en büyük mutluluk."],
@@ -108,9 +108,9 @@ const RL=[
 // Blog yazilari (TR): [dosya, baslik, ozet, gorsel]
 const BL=[
  ["bukkal-masaj-nedir","Bukkal masaj nedir, kimler için uygundur?","Ağız içinden ve dışından uygulanan bu özel yüz masajını, seansta neler olduğunu ve kimlere iyi geldiğini anlattık.","bukkal"],
- ["dis-sikma-ve-cene-gerginligi","Diş sıkma ve çene gerginliği: yüzünüz ne anlatıyor?","Gece diş sıkma, sabah çene ağrısı, yüzde gerginlik… Bu döngüyü fark etmek ve yüz kaslarına nazik bir mola vermek.","yuz"],
+ ["dis-sikma-ve-cene-gerginligi","Diş sıkma ve çene gerginliği: yüzünüz ne anlatıyor?","Gece diş sıkma, sabah çene ağrısı, yüzde gerginlik… Bu döngüyü fark etmek ve yüz kaslarına nazik bir mola vermek.","atmosfer"],
  ["head-spa-nedir","Head Spa nedir? Saç derisinden zihne bir ritüel","Head Spa'nın adımlarını, neden bu kadar rahatlattığını ve seans sonrasında neler hissedebileceğinizi okuyun.","headspa"],
- ["botoks-dolgu-ve-yuz-masaji","Botoks ya da dolgu varken yüz masajı olur mu?","En çok sorulan sorulardan biri. Nelere dikkat etmeli, ne kadar beklemeli, seanstan önce neyi bilmeliyiz?","lifting"],
- ["ameliyat-sonrasi-mld","Ameliyat sonrası lenf drenajı (MLD) neden önemli?","Estetik ameliyatlardan sonra ödem ve şişlik sürecinde hafif, ritmik dokunuşların yeri ve doktor önerisinin önemi.","sicak-tas"],
- ["ilk-seans-oncesi","İlk seansınızdan önce: 7 küçük öneri","Ne giymeli, ne yemeli, neyi söylemeli? İlk seansınızı daha keyifli kılacak küçük hatırlatmalar.","rituel"]
+ ["botoks-dolgu-ve-yuz-masaji","Botoks ya da dolgu varken yüz masajı olur mu?","En çok sorulan sorulardan biri. Nelere dikkat etmeli, ne kadar beklemeli, seanstan önce neyi bilmeliyiz?","casmara"],
+ ["ameliyat-sonrasi-mld","Ameliyat sonrası lenf drenajı (MLD) neden önemli?","Estetik ameliyatlardan sonra ödem ve şişlik sürecinde hafif, ritmik dokunuşların yeri ve doktor önerisinin önemi.","vucut"],
+ ["ilk-seans-oncesi","İlk seansınızdan önce: 7 küçük öneri","Ne giymeli, ne yemeli, neyi söylemeli? İlk seansınızı daha keyifli kılacak küçük hatırlatmalar.","mumlar"]
 ];

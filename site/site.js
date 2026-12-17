@@ -181,7 +181,7 @@ en:[["Back and Neck Skin Care","60 min","A purifying treatment for the skin of t
 ru:[["Уход за кожей спины и шеи","60 мин","Очищающий уход за кожей спины и шеи: очищение, пилинг и маска.",["Более гладкая кожа спины","Очищение пор"]],["Терапия для ног и стоп","45 мин","Ритмичные расслабляющие движения для ног и стоп, которые весь день несут нагрузку.",["Тяжесть и усталость","Лёгкость и свежесть"]]]
 };
 // Hizmet kartlarinin gorselleri (sirayla)
-const HZIMG=["bukkal","headspa","derin-doku","sicak-tas","cilt","lifting","boyun","rituel"];
+const HZIMG=["bukkal","headspa","vucut","vucut","cilt","casmara","sirt","bacak"];
 // Gercek mesajlar (isimler paylasilmaz). [metin, kaynak, Seray'in cevabi]
 const YS=[
  ["Az önce Seray Hanım ile seanstan çıktım. Bu ikinci seansımızdı ve diş sıkma problemi ile uzun yıllardır mücadele eden biri olarak kendimi çok rahatlamış ve sakinleşmiş hissediyorum. Bu işi severek yaptığı her halinden belli oluyor. Yeni seansı sabırsızlıkla bekliyorum. 🌺","Instagram yorumu · Temmuz 2026","Çok teşekkür ederiz güzel düşünceleriniz için 🌿 Yolculuğunuza eşlik etmek ve kendinizi daha iyi hissetmenize katkı sağlayabilmek bizim için en büyük mutluluk."],
@@ -210,11 +210,11 @@ const RL=[
 // Blog yazilari (TR): [dosya, baslik, ozet, gorsel]
 const BL=[
  ["bukkal-masaj-nedir","Bukkal masaj nedir, kimler için uygundur?","Ağız içinden ve dışından uygulanan bu özel yüz masajını, seansta neler olduğunu ve kimlere iyi geldiğini anlattık.","bukkal"],
- ["dis-sikma-ve-cene-gerginligi","Diş sıkma ve çene gerginliği: yüzünüz ne anlatıyor?","Gece diş sıkma, sabah çene ağrısı, yüzde gerginlik… Bu döngüyü fark etmek ve yüz kaslarına nazik bir mola vermek.","yuz"],
+ ["dis-sikma-ve-cene-gerginligi","Diş sıkma ve çene gerginliği: yüzünüz ne anlatıyor?","Gece diş sıkma, sabah çene ağrısı, yüzde gerginlik… Bu döngüyü fark etmek ve yüz kaslarına nazik bir mola vermek.","atmosfer"],
  ["head-spa-nedir","Head Spa nedir? Saç derisinden zihne bir ritüel","Head Spa'nın adımlarını, neden bu kadar rahatlattığını ve seans sonrasında neler hissedebileceğinizi okuyun.","headspa"],
- ["botoks-dolgu-ve-yuz-masaji","Botoks ya da dolgu varken yüz masajı olur mu?","En çok sorulan sorulardan biri. Nelere dikkat etmeli, ne kadar beklemeli, seanstan önce neyi bilmeliyiz?","lifting"],
- ["ameliyat-sonrasi-mld","Ameliyat sonrası lenf drenajı (MLD) neden önemli?","Estetik ameliyatlardan sonra ödem ve şişlik sürecinde hafif, ritmik dokunuşların yeri ve doktor önerisinin önemi.","sicak-tas"],
- ["ilk-seans-oncesi","İlk seansınızdan önce: 7 küçük öneri","Ne giymeli, ne yemeli, neyi söylemeli? İlk seansınızı daha keyifli kılacak küçük hatırlatmalar.","rituel"]
+ ["botoks-dolgu-ve-yuz-masaji","Botoks ya da dolgu varken yüz masajı olur mu?","En çok sorulan sorulardan biri. Nelere dikkat etmeli, ne kadar beklemeli, seanstan önce neyi bilmeliyiz?","casmara"],
+ ["ameliyat-sonrasi-mld","Ameliyat sonrası lenf drenajı (MLD) neden önemli?","Estetik ameliyatlardan sonra ödem ve şişlik sürecinde hafif, ritmik dokunuşların yeri ve doktor önerisinin önemi.","vucut"],
+ ["ilk-seans-oncesi","İlk seansınızdan önce: 7 küçük öneri","Ne giymeli, ne yemeli, neyi söylemeli? İlk seansınızı daha keyifli kılacak küçük hatırlatmalar.","mumlar"]
 ];
 const QS=[["sorun",1],["hizmet",1],["sure",0],["siklik",0],["saat",1],["merak",1],["yer",0]];
 for(const l of Object.keys(T)){Object.assign(T[l],EK[l]);T[l].hz.splice(6,0,...EKHZ[l]);T[l].ekstra=[];}
@@ -245,11 +245,11 @@ function uygula(l){
   $('soru').placeholder=d.soruPh;
   $('klasikBtn').href=WA+"?text="+encodeURIComponent(d.rv2M);
   let gi=0;
-  $('kartlar').innerHTML=d.hz.map(h=>{const g=h[4]?'':HZIMG[gi++];return `<article class="kart${h[4]?' genis':''}">${g?`<div class="gs"><img src="img/${g}.jpg" alt="${esc(h[0])}" loading="lazy" width="1080" height="1350"></div>`:''}<div class="ic"><div class="ust"><h3>${esc(h[0])}</h3><span class="sure">${esc(h[1])}</span></div><p>${esc(h[2])}</p>${h[6]?`<p class="damga">${esc(h[6])}</p>`:''}<ul>${h[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${h[4]?`<a class="klink" href="${WA}?text=${encodeURIComponent(h[5])}" target="_blank" rel="noopener">${esc(h[4])}</a>`:''}</div></article>`}).join('');
+  $('kartlar').innerHTML=d.hz.map(h=>{const g=h[4]?'':HZIMG[gi++];return `<article class="kart${h[4]?' genis':''}">${g?`<div class="gs"><img src="img/${g}.webp" alt="${esc(h[0])}" loading="lazy"></div>`:''}<div class="ic"><div class="ust"><h3>${esc(h[0])}</h3><span class="sure">${esc(h[1])}</span></div><p>${esc(h[2])}</p>${h[6]?`<p class="damga">${esc(h[6])}</p>`:''}<ul>${h[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${h[4]?`<a class="klink" href="${WA}?text=${encodeURIComponent(h[5])}" target="_blank" rel="noopener">${esc(h[4])}</a>`:''}</div></article>`}).join('');
   const sec=[...form.querySelectorAll('#sorular input:checked')].map(i=>i.name+'|'+i.dataset.i);
   $('sorular').innerHTML=QS.map(([id,cok])=>`<fieldset><legend>${esc(d.q[id][0])}${cok?`<small>${esc(d.coklu)}</small>`:''}</legend><div class="secenek">${opts(d,id).map((o,i)=>`<label class="ch"><input type="${cok?'checkbox':'radio'}" name="${id}" data-i="${i}" value="${esc(o)}"${sec.includes(id+'|'+i)?' checked':''}>${esc(o)}</label>`).join('')}</div></fieldset>`).join('');
   $('ssListe').innerHTML=d.ss.map(([s,c])=>`<details><summary>${esc(s)}</summary><p>${esc(c)}</p></details>`).join('');
-  $('yazilar').innerHTML=BL.map(([f,b,o,g])=>`<a class="yazi" href="blog/${f}.html"><img src="img/${g}.jpg" alt="" loading="lazy" width="1080" height="1350"><div class="ic"><h3>${esc(b)}</h3><p>${esc(o)}</p><span>${esc(d.blOku)} →</span></div></a>`).join('');
+  $('yazilar').innerHTML=BL.map(([f,b,o,g])=>`<a class="yazi" href="blog/${f}.html"><img src="img/${g}.webp" alt="" loading="lazy"><div class="ic"><h3>${esc(b)}</h3><p>${esc(o)}</p><span>${esc(d.blOku)} →</span></div></a>`).join('');
   $('ysRay').innerHTML=YS.map(([m,k,c])=>`<figure class="ys"><q>${esc(m)}</q><figcaption class="kim">${esc(k)}</figcaption>${c?`<div class="cev"><b>${esc(d.ysCev)}</b>${esc(c)}</div>`:''}</figure>`).join('');
   hata.textContent='';guncelle();
 }

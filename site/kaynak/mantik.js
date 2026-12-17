@@ -27,11 +27,11 @@ function uygula(l){
   $('soru').placeholder=d.soruPh;
   $('klasikBtn').href=WA+"?text="+encodeURIComponent(d.rv2M);
   let gi=0;
-  $('kartlar').innerHTML=d.hz.map(h=>{const g=h[4]?'':HZIMG[gi++];return `<article class="kart${h[4]?' genis':''}">${g?`<div class="gs"><img src="img/${g}.jpg" alt="${esc(h[0])}" loading="lazy" width="1080" height="1350"></div>`:''}<div class="ic"><div class="ust"><h3>${esc(h[0])}</h3><span class="sure">${esc(h[1])}</span></div><p>${esc(h[2])}</p>${h[6]?`<p class="damga">${esc(h[6])}</p>`:''}<ul>${h[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${h[4]?`<a class="klink" href="${WA}?text=${encodeURIComponent(h[5])}" target="_blank" rel="noopener">${esc(h[4])}</a>`:''}</div></article>`}).join('');
+  $('kartlar').innerHTML=d.hz.map(h=>{const g=h[4]?'':HZIMG[gi++];return `<article class="kart${h[4]?' genis':''}">${g?`<div class="gs"><img src="img/${g}.webp" alt="${esc(h[0])}" loading="lazy"></div>`:''}<div class="ic"><div class="ust"><h3>${esc(h[0])}</h3><span class="sure">${esc(h[1])}</span></div><p>${esc(h[2])}</p>${h[6]?`<p class="damga">${esc(h[6])}</p>`:''}<ul>${h[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${h[4]?`<a class="klink" href="${WA}?text=${encodeURIComponent(h[5])}" target="_blank" rel="noopener">${esc(h[4])}</a>`:''}</div></article>`}).join('');
   const sec=[...form.querySelectorAll('#sorular input:checked')].map(i=>i.name+'|'+i.dataset.i);
   $('sorular').innerHTML=QS.map(([id,cok])=>`<fieldset><legend>${esc(d.q[id][0])}${cok?`<small>${esc(d.coklu)}</small>`:''}</legend><div class="secenek">${opts(d,id).map((o,i)=>`<label class="ch"><input type="${cok?'checkbox':'radio'}" name="${id}" data-i="${i}" value="${esc(o)}"${sec.includes(id+'|'+i)?' checked':''}>${esc(o)}</label>`).join('')}</div></fieldset>`).join('');
   $('ssListe').innerHTML=d.ss.map(([s,c])=>`<details><summary>${esc(s)}</summary><p>${esc(c)}</p></details>`).join('');
-  $('yazilar').innerHTML=BL.map(([f,b,o,g])=>`<a class="yazi" href="blog/${f}.html"><img src="img/${g}.jpg" alt="" loading="lazy" width="1080" height="1350"><div class="ic"><h3>${esc(b)}</h3><p>${esc(o)}</p><span>${esc(d.blOku)} →</span></div></a>`).join('');
+  $('yazilar').innerHTML=BL.map(([f,b,o,g])=>`<a class="yazi" href="blog/${f}.html"><img src="img/${g}.webp" alt="" loading="lazy"><div class="ic"><h3>${esc(b)}</h3><p>${esc(o)}</p><span>${esc(d.blOku)} →</span></div></a>`).join('');
   $('ysRay').innerHTML=YS.map(([m,k,c])=>`<figure class="ys"><q>${esc(m)}</q><figcaption class="kim">${esc(k)}</figcaption>${c?`<div class="cev"><b>${esc(d.ysCev)}</b>${esc(c)}</div>`:''}</figure>`).join('');
   hata.textContent='';guncelle();
 }
