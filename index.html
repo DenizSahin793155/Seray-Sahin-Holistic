@@ -168,11 +168,6 @@ footer a{color:var(--altin)}
   <div class="rvk">
     <article class="rv"><h3 data-t="rv1B">Ritüel Masajlar</h3><p data-t="rv1P">Bukkal masaj, Face Lifting, Head Spa, cilt bakımları ve diğer ritüeller. Boş saatleri görün, randevunuzu hemen alın.</p><a class="btn" href="https://calendar.app.google/NFAoQeJWbPVvZkVj7" target="_blank" rel="noopener" data-t="rv1A">Randevu al</a></article>
     <article class="rv"><h3 data-t="rv2B">Klasik Vücut Masajları</h3><p data-t="rv2P">İstediğiniz gün ve saati WhatsApp'tan iletin. Randevunuz uygunluk kontrolünden sonra onayımızla kesinleşir.</p><a class="btn" id="klasikBtn" href="https://wa.me/905425406842" target="_blank" rel="noopener" data-t="rv2A">Randevu talebi gönder</a></article>
-  <div class="doluluk">
-    <h3 data-t="dlB">Klasik Vücut Masajları odası: doluluk</h3>
-    <p data-t="dlP">Takvimde "meşgul" görünen saatler doludur, boş saatler müsaittir. Uygun bir saat seçip yukarıdaki butondan talebinizi gönderin.</p>
-    <iframe id="dlTakvim" src="https://calendar.google.com/calendar/embed?src=klasikmasajseraysahin%40gmail.com&ctz=Europe%2FIstanbul&mode=WEEK&showTitle=0&showPrint=0&showCalendars=0&showTz=0&showTabs=0&wkst=2&hl=tr" title="Klasik Vücut Masajları doluluk takvimi" loading="lazy"></iframe>
-  </div>
 </div></section>
 
 <section class="anket" id="anket"><div class="w">
@@ -367,7 +362,6 @@ function uygula(l){
   for(const e of document.querySelectorAll('[data-t]'))if(d[e.dataset.t]!=null)e.textContent=d[e.dataset.t];
   for(const e of document.querySelectorAll('[data-h]'))e.innerHTML=d[e.dataset.h];
   document.getElementById('soru').placeholder=d.soruPh;
-  {const f=document.getElementById('dlTakvim');const u=f.src.replace(/&hl=\w+$/,'&hl='+L);if(f.src!==u)f.src=u;}
   document.getElementById('klasikBtn').href=WA+"?text="+encodeURIComponent(d.rv2M);
   document.getElementById('kartlar').innerHTML=d.hz.map(h=>`<article class="kart${h[4]?' genis':''}"><div class="ust"><h3>${esc(h[0])}</h3><span class="sure">${esc(h[1])}</span></div><p>${esc(h[2])}</p><ul>${h[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${h[4]?`<a class="klink" href="${WA}?text=${encodeURIComponent(h[5])}" target="_blank" rel="noopener">${esc(h[4])} →</a>`:''}</article>`).join('');
   const sec=[...form.querySelectorAll('#sorular input:checked')].map(i=>i.name+'|'+i.dataset.i);
