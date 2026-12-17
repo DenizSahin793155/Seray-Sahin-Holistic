@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-.randevu{padding:64px 0;background:var(--krem2)}.randevu .baslik{display:block;max-width:40em;margin-bottom:26px;text-align:left}.randevu h2{margin:0 0 10px}.rvk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.rv{background:var(--krem);border:1px solid rgba(63,70,54,.15);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px}.rv h3{margin:0;font:500 26px "Cormorant Garamond",serif;color:var(--zeytin)}.rv p{margin:0;color:var(--soft);flex:1}.rv .btn{align-self:flex-start}
+.randevu{padding:64px 0;background:var(--krem2)}.randevu .baslik{display:block;max-width:40em;margin-bottom:26px;text-align:left}.randevu h2{margin:0 0 10px}.rvk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.rv{background:var(--krem);border:1px solid rgba(63,70,54,.15);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px}.rv h3{margin:0;font:500 26px "Cormorant Garamond",serif;color:var(--zeytin)}.rv p{margin:0;color:var(--soft);flex:1}.rv .btn{align-self:flex-start}.doluluk{margin-top:28px;background:var(--krem);border:1px solid rgba(63,70,54,.15);border-radius:20px;padding:22px}.doluluk h3{margin:0 0 6px;font:500 24px "Cormorant Garamond",serif;color:var(--zeytin)}.doluluk p{margin:0 0 14px;color:var(--soft)}.doluluk iframe{width:100%;height:520px;border:0;border-radius:12px;background:#fff}
 :root{color-scheme:light;--krem:#F4EEE5;--krem2:#EDE4D6;--zeytin:#3F4636;--zeytin2:#2F3528;--altin:#D9C39A;--altinkoyu:#8A7146;--ink:#2E3327;--soft:#5d6455}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -168,6 +168,10 @@ footer a{color:var(--altin)}
   <div class="rvk">
     <article class="rv"><h3 data-t="rv1B">Ritüel Masajlar</h3><p data-t="rv1P">Bukkal masaj, Face Lifting, Head Spa, cilt bakımları ve diğer ritüeller. Boş saatleri görün, randevunuzu hemen alın.</p><a class="btn" href="https://calendar.app.google/NFAoQeJWbPVvZkVj7" target="_blank" rel="noopener" data-t="rv1A">Randevu al</a></article>
     <article class="rv"><h3 data-t="rv2B">Klasik Vücut Masajları</h3><p data-t="rv2P">İstediğiniz gün ve saati WhatsApp'tan iletin. Randevunuz uygunluk kontrolünden sonra onayımızla kesinleşir.</p><a class="btn" id="klasikBtn" href="https://wa.me/905425406842" target="_blank" rel="noopener" data-t="rv2A">Randevu talebi gönder</a></article>
+  <div class="doluluk">
+    <h3 data-t="dlB">Klasik Vücut Masajları odası: doluluk</h3>
+    <p data-t="dlP">Takvimde "meşgul" görünen saatler doludur, boş saatler müsaittir. Uygun bir saat seçip yukarıdaki butondan talebinizi gönderin.</p>
+    <iframe id="dlTakvim" src="https://calendar.google.com/calendar/embed?src=klasikmasajseraysahin%40gmail.com&ctz=Europe%2FIstanbul&mode=WEEK&showTitle=0&showPrint=0&showCalendars=0&showTz=0&showTabs=0&wkst=2&hl=tr" title="Klasik Vücut Masajları doluluk takvimi" loading="lazy"></iframe>
   </div>
 </div></section>
 
@@ -229,7 +233,7 @@ const WA="https://wa.me/905425406842";
 const TABLO=""; // Google E-Tablolar web uygulamasi adresi
 const kaynak=(()=>{try{const k=new URLSearchParams(location.search).get('k');if(k)return k.slice(0,20);}catch(e){}const r=document.referrer||'';return /instagram/i.test(r)?'ig':/whatsapp|wa\.me/i.test(r)?'whatsapp':/google/i.test(r)?'google':r?'diger':'direkt';})();
 const T={
-tr:{rvE:"İki oda · iki takvim",rvB:"Online randevu",rvP:"İki ayrı seans odamız var. Uygulamanızı seçin; aynı saatte iki odada ayrı randevu alınabilir.",rv1B:"Ritüel Masajlar",rv1P:"Bukkal masaj, Face Lifting, Head Spa, cilt bakımları ve diğer ritüeller. Boş saatleri görün, randevunuzu hemen alın.",rv1A:"Randevu al",rv2B:"Klasik Vücut Masajları",rv2P:"İstediğiniz gün ve saati WhatsApp'tan iletin. Randevunuz uygunluk kontrolünden sonra onayımızla kesinleşir.",rv2A:"Randevu talebi gönder",rv2M:"Merhaba, Klasik Vücut Masajı için randevu talep etmek istiyorum.\nGün: \nSaat: \nAdım: ",
+tr:{rvE:"İki oda · iki takvim",rvB:"Online randevu",rvP:"İki ayrı seans odamız var. Uygulamanızı seçin; aynı saatte iki odada ayrı randevu alınabilir.",rv1B:"Ritüel Masajlar",rv1P:"Bukkal masaj, Face Lifting, Head Spa, cilt bakımları ve diğer ritüeller. Boş saatleri görün, randevunuzu hemen alın.",rv1A:"Randevu al",rv2B:"Klasik Vücut Masajları",rv2P:"İstediğiniz gün ve saati WhatsApp'tan iletin. Randevunuz uygunluk kontrolünden sonra onayımızla kesinleşir.",rv2A:"Randevu talebi gönder",dlB:"Klasik Vücut Masajları odası: doluluk",dlP:"Takvimde \"meşgul\" görünen saatler doludur, boş saatler müsaittir. Uygun bir saat seçip yukarıdaki butondan talebinizi gönderin.",rv2M:"Merhaba, Klasik Vücut Masajı için randevu talep etmek istiyorum.\nGün: \nSaat: \nAdım: ",
  navH:"Hizmetler",navA:"Anket",navI:"İletişim",navR:"Randevu al",
  h1:"Kendinize ayırdığınız <em>en güzel</em> saat.",
  heroP:"Bukkal masajdan Head Spa ritüeline, yüzünüzü, bedeninizi ve zihninizi birlikte ele alan seanslar. Acele yok; her seansın süresi baştan belli, zaman tamamen size ait.",
@@ -261,7 +265,7 @@ tr:{rvE:"İki oda · iki takvim",rvB:"Online randevu",rvP:"İki ayrı seans odam
   merak:["Seans öncesi en çok neyi merak edersiniz?",["Ne kadar sürede sonuç alırım?","Kaç seans gerekir?","Seans ağrılı mı?","Seans sonrası ne yapmalıyım?","Hangi ürünler kullanılıyor?"]],
   yer:["Nerede yaşıyorsunuz?",["Konyaaltı","Muratpaşa","Antalya'nın başka bir yeri","Antalya'da tatildeyim"]]}
 },
-en:{rvE:"Two rooms · two calendars",rvB:"Online booking",rvP:"We have two separate treatment rooms. Choose your treatment; two people can book the same time in different rooms.",rv1B:"Ritual Massages",rv1P:"Buccal massage, Face Lifting, Head Spa, facials and other rituals. See free times and book instantly.",rv1A:"Book now",rv2B:"Classic Body Massages",rv2P:"Send us your preferred day and time on WhatsApp. Your booking is confirmed once we have checked availability.",rv2A:"Send a booking request",rv2M:"Hello, I would like to request a Classic Body Massage appointment.\nDay: \nTime: \nName: ",
+en:{rvE:"Two rooms · two calendars",rvB:"Online booking",rvP:"We have two separate treatment rooms. Choose your treatment; two people can book the same time in different rooms.",rv1B:"Ritual Massages",rv1P:"Buccal massage, Face Lifting, Head Spa, facials and other rituals. See free times and book instantly.",rv1A:"Book now",rv2B:"Classic Body Massages",rv2P:"Send us your preferred day and time on WhatsApp. Your booking is confirmed once we have checked availability.",rv2A:"Send a booking request",dlB:"Classic Body Massage room: availability",dlP:"Times marked \"busy\" are taken; empty times are free. Pick a free time and send your request with the button above.",rv2M:"Hello, I would like to request a Classic Body Massage appointment.\nDay: \nTime: \nName: ",
  navH:"Treatments",navA:"Survey",navI:"Contact",navR:"Book now",
  h1:"The <em>most beautiful</em> hour you give yourself.",
  heroP:"From buccal massage to the Head Spa ritual, sessions that care for your face, body and mind together. No rush: the length of every session is clear from the start, and the time is entirely yours.",
@@ -293,7 +297,7 @@ en:{rvE:"Two rooms · two calendars",rvB:"Online booking",rvP:"We have two separ
   merak:["What do you wonder about most before a session?",["How soon will I see results?","How many sessions do I need?","Is the session painful?","What should I do after the session?","Which products are used?"]],
   yer:["Where do you live?",["Konyaaltı","Muratpaşa","Elsewhere in Antalya","I'm on holiday in Antalya"]]}
 },
-ru:{rvE:"Две комнаты · два календаря",rvB:"Онлайн-запись",rvP:"У нас две отдельные комнаты. Выберите процедуру: в одно и то же время можно записаться в разные комнаты.",rv1B:"Ритуальные массажи",rv1P:"Буккальный массаж, Face Lifting, Head Spa, уход за лицом и другие ритуалы. Смотрите свободное время и записывайтесь сразу.",rv1A:"Записаться",rv2B:"Классические массажи тела",rv2P:"Напишите в WhatsApp желаемый день и время. Запись подтверждается после проверки свободного времени.",rv2A:"Отправить заявку",rv2M:"Здравствуйте, хочу записаться на классический массаж тела.\nДень: \nВремя: \nИмя: ",
+ru:{rvE:"Две комнаты · два календаря",rvB:"Онлайн-запись",rvP:"У нас две отдельные комнаты. Выберите процедуру: в одно и то же время можно записаться в разные комнаты.",rv1B:"Ритуальные массажи",rv1P:"Буккальный массаж, Face Lifting, Head Spa, уход за лицом и другие ритуалы. Смотрите свободное время и записывайтесь сразу.",rv1A:"Записаться",rv2B:"Классические массажи тела",rv2P:"Напишите в WhatsApp желаемый день и время. Запись подтверждается после проверки свободного времени.",rv2A:"Отправить заявку",dlB:"Комната классического массажа: занятость",dlP:"Время с отметкой «занято» уже занято, пустое время свободно. Выберите свободное время и отправьте заявку кнопкой выше.",rv2M:"Здравствуйте, хочу записаться на классический массаж тела.\nДень: \nВремя: \nИмя: ",
  navH:"Услуги",navA:"Опрос",navI:"Контакты",navR:"Записаться",
  h1:"<em>Самый прекрасный</em> час, который вы дарите себе.",
  heroP:"От буккального массажа до ритуала Head Spa — сеансы, в которых забота о лице, теле и душе соединяется вместе. Без спешки: продолжительность каждого сеанса известна заранее, и это время принадлежит только вам.",
@@ -363,6 +367,7 @@ function uygula(l){
   for(const e of document.querySelectorAll('[data-t]'))if(d[e.dataset.t]!=null)e.textContent=d[e.dataset.t];
   for(const e of document.querySelectorAll('[data-h]'))e.innerHTML=d[e.dataset.h];
   document.getElementById('soru').placeholder=d.soruPh;
+  {const f=document.getElementById('dlTakvim');const u=f.src.replace(/&hl=\w+$/,'&hl='+L);if(f.src!==u)f.src=u;}
   document.getElementById('klasikBtn').href=WA+"?text="+encodeURIComponent(d.rv2M);
   document.getElementById('kartlar').innerHTML=d.hz.map(h=>`<article class="kart${h[4]?' genis':''}"><div class="ust"><h3>${esc(h[0])}</h3><span class="sure">${esc(h[1])}</span></div><p>${esc(h[2])}</p><ul>${h[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${h[4]?`<a class="klink" href="${WA}?text=${encodeURIComponent(h[5])}" target="_blank" rel="noopener">${esc(h[4])} →</a>`:''}</article>`).join('');
   const sec=[...form.querySelectorAll('#sorular input:checked')].map(i=>i.name+'|'+i.dataset.i);
