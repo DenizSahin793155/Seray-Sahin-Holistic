@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Doluluk Takibi · Seray Şahin Holistic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --zeytin:#3F4636; --krem:#F4EEE5; --altin:#D9C39A; --kart:#FFFDF9;
+    --yazi:#2B2F25; --yazi2:#6B6B5E; --cizgi:#E6DFD2;
+    --r1:#4A6B26; --r2:#C88A2A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--krem);color:var(--yazi);font-family:Jost,system-ui,sans-serif;font-size:15px;-webkit-text-size-adjust:100%}
+  header{background:var(--zeytin);color:var(--krem);padding:22px 18px 18px;text-align:center}
+  header h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:30px;margin:0;letter-spacing:.5px}
+  header p{margin:4px 0 0;font-size:13px;color:var(--altin);letter-spacing:1.5px;text-transform:uppercase}
+  main{max-width:860px;margin:0 auto;padding:14px 14px 40px}
+  .guncel{font-size:12.5px;color:var(--yazi2);text-align:center;margin:4px 0 12px}
+  .uyari{background:#FFF5E0;border:1px solid var(--altin);border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:12px;line-height:1.45}
+  .filtre{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 14px;position:sticky;top:0;z-index:5;background:var(--krem);padding:8px 0}
+  .filtre button{font:inherit;font-size:13.5px;border:1px solid var(--zeytin);background:transparent;color:var(--zeytin);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:38px}
+  .filtre button[aria-pressed=true]{background:var(--zeytin);color:var(--krem)}
+  .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .kpi div{background:var(--kart);border-radius:14px;padding:12px 10px;text-align:center;border:1px solid var(--cizgi)}
+  .kpi b{display:block;font-family:"Cormorant Garamond",serif;font-size:32px;line-height:1.05;color:var(--zeytin)}
+  .kpi span{font-size:12px;color:var(--yazi2);display:block;margin-top:3px;line-height:1.3}
+  .kpi small{font-size:11.5px;color:var(--yazi2)}
+  section.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:14px 12px 10px;margin-bottom:14px}
+  h2{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;margin:0 0 2px;color:var(--zeytin)}
+  .alt{font-size:12.5px;color:var(--yazi2);margin:0 0 8px}
+  .lejant{display:flex;gap:14px;font-size:12.5px;color:var(--yazi);margin:4px 0 6px;flex-wrap:wrap}
+  .lejant i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  svg text{font-family:Jost,sans-serif}
+  .bar-hit{fill:transparent;cursor:pointer}
+  .ipucu{position:fixed;pointer-events:none;background:var(--zeytin);color:#fff;font-size:12.5px;padding:7px 9px;border-radius:8px;line-height:1.4;z-index:20;opacity:0;transition:opacity .12s;max-width:220px}
+  details{margin-top:6px;font-size:13px}
+  summary{cursor:pointer;color:var(--yazi2)}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:6px}
+  th,td{padding:5px 4px;border-bottom:1px solid var(--cizgi);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  .hafta-nav{display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px}
+  .hafta-nav button{font:inherit;border:1px solid var(--cizgi);background:var(--krem);border-radius:10px;width:42px;height:38px;font-size:18px;cursor:pointer;color:var(--zeytin)}
+  .hafta-nav strong{font-weight:500;font-size:14px}
+  .izgara{width:100%;border-collapse:separate;border-spacing:3px}
+  .izgara th{font-weight:500;font-size:12px;color:var(--yazi2);text-align:center;border:0;padding:2px}
+  .izgara td{border:0;padding:0;text-align:center}
+  .izgara td.gun{text-align:left;font-size:12.5px;padding-right:4px;white-space:nowrap}
+  .izgara td.gun.bugun{font-weight:600;color:var(--zeytin)}
+  .hucre{display:flex;gap:3px;justify-content:center}
+  .hucre span{flex:1;height:30px;border-radius:6px;background:#EFE9DE;font-size:10.5px;line-height:30px;color:var(--yazi2)}
+  .hucre span.d1{background:var(--r1);color:#fff}
+  .hucre span.d2{background:var(--r2);color:#fff}
+  .hucre span.yok{background:transparent}
+  .ek{font-size:11.5px;color:var(--yazi2);margin-top:6px}
+  footer{font-size:12px;color:var(--yazi2);text-align:center;line-height:1.5;padding:0 10px}
+  @media (max-width:420px){ .kpi b{font-size:27px} header h1{font-size:26px} }
+</style>
+</head>
+<body>
+<header>
+  <h1>Doluluk Takibi</h1>
+  <p>Seray Şahin Holistic · iki oda</p>
+</header>
+<main>
+  <div class="guncel" id="guncel">Yükleniyor…</div>
+  <div id="uyari"></div>
+
+  <div class="filtre" role="group" aria-label="Oda seçimi">
+    <button data-mod="t" aria-pressed="true">İki oda toplam</button>
+    <button data-mod="r1" aria-pressed="false">Ritüel Masajlar</button>
+    <button data-mod="r2" aria-pressed="false">Klasik Vücut</button>
+  </div>
+
+  <div class="kpi" id="kpi"></div>
+
+  <section class="kart">
+    <h2>Haftalık doluluk</h2>
+    <p class="alt">Pazartesi–pazar. Koyu kenarlı çubuk bu hafta; sağdakiler ileri haftalar (şimdiye kadar alınan randevular).</p>
+    <div class="lejant" id="lej1"></div>
+    <div id="haftalik"></div>
+    <details><summary>Tablo olarak gör</summary><div id="haftalik-tablo"></div></details>
+  </section>
+
+  <section class="kart">
+    <h2>Aylık doluluk</h2>
+    <p class="alt">Ayın tüm randevu saatlerine göre.</p>
+    <div class="lejant" id="lej2"></div>
+    <div id="aylik"></div>
+    <details><summary>Tablo olarak gör</summary><div id="aylik-tablo"></div></details>
+  </section>
+
+  <section class="kart">
+    <h2>Hafta takvimi</h2>
+    <p class="alt">Dolu saatler renkli. R = Ritüel Masajlar, K = Klasik Vücut. İsim gösterilmez.</p>
+    <div class="hafta-nav">
+      <button id="onceki" aria-label="Önceki hafta">‹</button>
+      <strong id="hafta-ad"></strong>
+      <button id="sonraki" aria-label="Sonraki hafta">›</button>
+    </div>
+    <div id="izgara"></div>
+  </section>
+
+  <section class="kart">
+    <h2>Hangi gün daha dolu?</h2>
+    <p class="alt">Bugüne kadarki ortalama, haftanın günlerine göre.</p>
+    <div class="lejant" id="lej3"></div>
+    <div id="gunler"></div>
+  </section>
+
+  <footer>
+    Randevu saatleri: pazartesi–cumartesi 10:00, 12:00, 14:00, 16:00 · pazar 13:00, 15:00 (90 dk).<br>
+    Veriler iki Google Takvim'den 2 saatte bir otomatik okunur.
+  </footer>
+</main>
+<div class="ipucu" id="ipucu"></div>
+
+<script>
+const RENK = {r1:"#4A6B26", r2:"#C88A2A"};
+const AD = {r1:"Ritüel Masajlar", r2:"Klasik Vücut Masajları"};
+const AYLAR = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const GUNK = ["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"];
+let V = null, MOD = "t", HAFTA = null;
+
+// Istanbul saatine gore bugun
+function bugunStr(){ return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul"}).format(new Date()); }
+function d(s){ const [y,m,g]=s.split("-").map(Number); return new Date(Date.UTC(y,m-1,g)); }
+function s(dt){ return dt.toISOString().slice(0,10); }
+function ekle(dt,n){ return new Date(dt.getTime()+n*864e5); }
+function haftaBasi(dt){ const w=(dt.getUTCDay()+6)%7; return ekle(dt,-w); }
+function gunAd(dt){ return dt.getUTCDate()+" "+AYLAR[dt.getUTCMonth()].slice(0,3); }
+function yuzde(x){ return Math.round(x*100); }
+
+function topla(gunListesi){
+  const t={r1:0,r2:0,c:0,e1:0,e2:0};
+  for(const k of gunListesi){ const g=V.gunler[k]; if(!g) continue;
+    t.r1+=g.r1.reduce((a,b)=>a+b,0); t.r2+=g.r2.reduce((a,b)=>a+b,0); t.c+=g.r1.length; t.e1+=g.e1||0; t.e2+=g.e2||0; }
+  return t;
+}
+function oran(t){ // modda gosterilecek segmentler (0-1)
+  if(!t.c) return {seg:[],top:0};
+  if(MOD==="t") return {seg:[["r1",t.r1/(2*t.c)],["r2",t.r2/(2*t.c)]], top:(t.r1+t.r2)/(2*t.c)};
+  return {seg:[[MOD,t[MOD]/t.c]], top:t[MOD]/t.c};
+}
+function doluMetin(t){
+  if(MOD==="t") return `${t.r1+t.r2} / ${2*t.c} saat dolu`;
+  return `${t[MOD]} / ${t.c} saat dolu`;
+}
+function aralik(a,b){ const out=[]; for(let x=a;x<=b;x=ekle(x,1)){ const k=s(x); if(V.gunler[k]) out.push(k);} return out; }
+
+function lejant(id){
+  const el=document.getElementById(id);
+  const odalar = MOD==="t" ? ["r1","r2"] : [MOD];
+  el.innerHTML = odalar.map(o=>`<span><i style="background:${RENK[o]}"></i>${AD[o]}</span>`).join("");
+}
+
+// SVG cubuk grafik
+function cubuk(el, ogeler){
+  const W=Math.max(el.clientWidth||600,280), H=210, sol=34, ust=18, alt=36, sag=6;
+  const ic=H-ust-alt, n=ogeler.length, adim=(W-sol-sag)/Math.max(n,1), gen=Math.min(44, adim*0.62);
+  let h=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Doluluk grafiği">`;
+  for(const p of [0,.5,1]){ const y=ust+ic*(1-p);
+    h+=`<line x1="${sol}" x2="${W-sag}" y1="${y}" y2="${y}" stroke="#E6DFD2" stroke-width="1"/>`;
+    h+=`<text x="${sol-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#6B6B5E">%${p*100}</text>`; }
+  ogeler.forEach((o,i)=>{
+    const x=sol+adim*i+(adim-gen)/2; const r=oran(o.t); let yb=ust+ic;
+    const op = o.ileri ? .55 : 1;
+    r.seg.forEach(([oda,v],j)=>{ if(v<=0) return; const hh=Math.max(ic*v,2); const yy=yb-hh;
+      const ustSeg = j===r.seg.length-1 || r.seg.slice(j+1).every(z=>z[1]<=0);
+      const rx = ustSeg ? 4 : 0;
+      h+=`<path d="${yol(x,yy,gen,hh-(j>0?0:0),rx)}" fill="${RENK[oda]}" opacity="${op}"/>`;
+      yb=yy-2; });
+    if(o.simdi) h+=`<rect x="${x-3}" y="${ust-4}" width="${gen+6}" height="${ic+8}" rx="6" fill="none" stroke="#3F4636" stroke-width="1.5"/>`;
+    const ty = ust+ic*(1-r.top)-6;
+    h+=`<text x="${x+gen/2}" y="${Math.max(ty,12)}" text-anchor="middle" font-size="11.5" font-weight="500" fill="#2B2F25">${o.t.c?("%"+yuzde(r.top)):"–"}</text>`;
+    h+=`<text x="${x+gen/2}" y="${H-alt+16}" text-anchor="middle" font-size="11" fill="${o.simdi?"#3F4636":"#6B6B5E"}" font-weight="${o.simdi?600:400}">${o.e1}</text>`;
+    if(o.e2) h+=`<text x="${x+gen/2}" y="${H-alt+30}" text-anchor="middle" font-size="10" fill="#6B6B5E">${o.e2}</text>`;
+    h+=`<rect class="bar-hit" x="${sol+adim*i}" y="${ust-6}" width="${adim}" height="${ic+alt}" data-i="${i}"/>`;
+  });
+  h+="</svg>"; el.innerHTML=h;
+  el.querySelectorAll(".bar-hit").forEach(r=>{
+    const o=ogeler[+r.dataset.i];
+    const goster=(ev)=>{ const t=o.t; let m=`<b>${o.uzun}</b><br>`;
+      if(MOD==="t"){ m+=`Toplam: %${yuzde(oran(t).top)} (${t.r1+t.r2}/${2*t.c})<br>${AD.r1}: %${yuzde(t.c?t.r1/t.c:0)} (${t.r1}/${t.c})<br>${AD.r2}: %${yuzde(t.c?t.r2/t.c:0)} (${t.r2}/${t.c})`; }
+      else m+=`${AD[MOD]}: %${yuzde(oran(t).top)} (${t[MOD]}/${t.c})`;
+      if(o.ileri) m+=`<br><i>İleri tarih: şimdiye kadar alınan</i>`;
+      ipucu(m, ev); };
+    r.addEventListener("mousemove",goster); r.addEventListener("click",goster);
+    r.addEventListener("mouseleave",()=>ipucuGizle());
+  });
+}
+function yol(x,y,w,h,r){ r=Math.min(r,h,w/2); return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`; }
+function ipucu(m,ev){ const el=document.getElementById("ipucu"); el.innerHTML=m; el.style.opacity=1;
+  const x=Math.min(ev.clientX+12, window.innerWidth-230), y=ev.clientY-10-el.offsetHeight; el.style.left=Math.max(6,x)+"px"; el.style.top=Math.max(6,y)+"px"; }
+function ipucuGizle(){ document.getElementById("ipucu").style.opacity=0; }
+document.addEventListener("scroll",ipucuGizle,{passive:true});
+
+function tablo(id, ogeler){
+  let h="<table><tr><th></th><th>Toplam</th><th>Ritüel</th><th>Klasik</th></tr>";
+  for(const o of ogeler){ const t=o.t; if(!t.c) continue;
+    h+=`<tr><td>${o.uzun}</td><td>%${yuzde((t.r1+t.r2)/(2*t.c))}</td><td>%${yuzde(t.r1/t.c)} (${t.r1}/${t.c})</td><td>%${yuzde(t.r2/t.c)} (${t.r2}/${t.c})</td></tr>`; }
+  document.getElementById(id).innerHTML=h+"</table>";
+}
+
+function ciz(){
+  const bugun=d(bugunStr()), bas=d(V.baslangic), gunler=Object.keys(V.gunler).sort(), son=d(gunler[gunler.length-1]);
+  // KPI
+  const hb=haftaBasi(bugun);
+  const tH=topla(aralik(hb,ekle(hb,6)));
+  const ayBas=new Date(Date.UTC(bugun.getUTCFullYear(),bugun.getUTCMonth(),1)), aySon=new Date(Date.UTC(bugun.getUTCFullYear(),bugun.getUTCMonth()+1,0));
+  const tA=topla(aralik(ayBas,aySon));
+  const t7=topla(aralik(bugun,ekle(bugun,6)));
+  const bos7 = MOD==="t" ? (2*t7.c-t7.r1-t7.r2) : (t7.c-t7[MOD]);
+  document.getElementById("kpi").innerHTML=
+    `<div><b>%${yuzde(oran(tH).top)}</b><span>Bu hafta<br><small>${doluMetin(tH)}</small></span></div>`+
+    `<div><b>%${yuzde(oran(tA).top)}</b><span>${AYLAR[bugun.getUTCMonth()]}<br><small>${doluMetin(tA)}</small></span></div>`+
+    `<div><b>${bos7}</b><span>Boş saat<br><small>önümüzdeki 7 gün</small></span></div>`;
+
+  // Haftalik: baslangictan (en fazla 8 hafta geri) 4 hafta ileriye
+  const ilkH=haftaBasi(bas); let h0=ekle(hb,-7*7); if(h0<ilkH) h0=ilkH;
+  const hOgeler=[];
+  for(let w=h0; w<=ekle(hb,28) && w<=son; w=ekle(w,7)){
+    const e=ekle(w,6);
+    hOgeler.push({t:topla(aralik(w,e)), e1:gunAd(w), e2:"", uzun:`${gunAd(w)} – ${gunAd(e)}`, simdi:+w===+hb, ileri:w>hb});
+  }
+  cubuk(document.getElementById("haftalik"), hOgeler); tablo("haftalik-tablo", hOgeler);
+
+  // Aylik
+  const aOgeler=[];
+  for(let m=new Date(Date.UTC(bas.getUTCFullYear(),bas.getUTCMonth(),1)); m<=son; m=new Date(Date.UTC(m.getUTCFullYear(),m.getUTCMonth()+1,1))){
+    const me=new Date(Date.UTC(m.getUTCFullYear(),m.getUTCMonth()+1,0));
+    aOgeler.push({t:topla(aralik(m,me)), e1:AYLAR[m.getUTCMonth()].slice(0,3), e2:(m.getUTCMonth()===0||aOgeler.length===0)?String(m.getUTCFullYear()):"", uzun:`${AYLAR[m.getUTCMonth()]} ${m.getUTCFullYear()}`, simdi:+m===+ayBas, ileri:m>ayBas});
+  }
+  cubuk(document.getElementById("aylik"), aOgeler); tablo("aylik-tablo", aOgeler);
+
+  // Gunlere gore (bugune kadar)
+  const gOgeler=GUNK.map((g,i)=>({t:{r1:0,r2:0,c:0}, e1:g, e2:"", uzun:["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"][i]}));
+  for(const k of gunler){ const x=d(k); if(x>bugun) continue; const w=(x.getUTCDay()+6)%7; const t=topla([k]); const o=gOgeler[w].t; o.r1+=t.r1;o.r2+=t.r2;o.c+=t.c; }
+  cubuk(document.getElementById("gunler"), gOgeler);
+
+  ["lej1","lej2","lej3"].forEach(lejant);
+  izgara();
+}
+
+function izgara(){
+  const bugun=bugunStr(); if(!HAFTA) HAFTA=haftaBasi(d(bugun));
+  const e=ekle(HAFTA,6);
+  document.getElementById("hafta-ad").textContent=`${gunAd(HAFTA)} – ${gunAd(e)}`;
+  const saat=V.slotlar.hafta, saatP=V.slotlar.pazar;
+  let h=`<table class="izgara"><tr><th></th>${saat.map(x=>`<th>${x}</th>`).join("")}</tr>`;
+  let ek=0;
+  for(let i=0;i<7;i++){ const g=ekle(HAFTA,i), k=s(g), v=V.gunler[k];
+    h+=`<tr><td class="gun${k===bugun?" bugun":""}">${GUNK[i]} ${g.getUTCDate()}</td>`;
+    for(const sa of saat){
+      const idx = i===6 ? saatP.indexOf(sa) : saat.indexOf(sa);
+      // pazar saatleri farkli: 13:00 ve 15:00 -> 12 ve 14 sutunlarina hizalanir
+      let j = idx; if(i===6){ j = sa==="12:00"?0 : sa==="14:00"?1 : -1; }
+      if(!v || j<0){ h+=`<td><div class="hucre"><span class="yok"></span></div></td>`; continue; }
+      const a = (MOD!=="r2") ? `<span class="${v.r1[j]?"d1":""}">R</span>` : "";
+      const b = (MOD!=="r1") ? `<span class="${v.r2[j]?"d2":""}">K</span>` : "";
+      h+=`<td title="${i===6?saatP[j]:sa}"><div class="hucre">${a}${b}</div></td>`;
+    }
+    if(v) ek += (MOD!=="r2"?v.e1:0)+(MOD!=="r1"?v.e2:0);
+    h+="</tr>";
+  }
+  h+="</table>";
+  h+=`<div class="ek">Pazar saatleri 13:00 ve 15:00'tir (12:00 / 14:00 sütununda).${ek?` Bu hafta saat dışı ${ek} randevu daha var.`:""}</div>`;
+  document.getElementById("izgara").innerHTML=h;
+}
+
+document.querySelectorAll(".filtre button").forEach(b=>b.addEventListener("click",()=>{
+  MOD=b.dataset.mod; document.querySelectorAll(".filtre button").forEach(x=>x.setAttribute("aria-pressed", x===b)); ciz(); }));
+document.getElementById("onceki").onclick=()=>{ HAFTA=ekle(HAFTA,-7); izgara(); };
+document.getElementById("sonraki").onclick=()=>{ HAFTA=ekle(HAFTA,7); izgara(); };
+
+async function yukle(){
+  const kaynaklar=["https://raw.githubusercontent.com/DenizSahin793155/Seray-Sahin-Holistic/main/doluluk/veri.json","veri.json"];
+  for(const u of kaynaklar){ try{ const r=await fetch(u+"?t="+Date.now(),{cache:"no-store"}); if(r.ok){ V=await r.json(); break; } }catch(e){} }
+  if(!V){ document.getElementById("guncel").textContent="Veri okunamadı. Sayfayı yenileyin."; return; }
+  const g=new Date(V.guncelleme);
+  document.getElementById("guncel").textContent="Son güncelleme: "+g.toLocaleString("tr-TR",{timeZone:"Europe/Istanbul",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
+  const sorun=Object.entries(V.durum||{}).filter(([k,v])=>v!=="ok").map(([k])=>AD[k]);
+  if(sorun.length) document.getElementById("uyari").innerHTML=`<div class="uyari">⚠️ <b>${sorun.join(", ")}</b> takvimi henüz otomatik okunamıyor; bu odada son elle girilen bilgi görünüyor.</div>`;
+  ciz();
+}
+yukle();
+let rz; window.addEventListener("resize",()=>{ clearTimeout(rz); rz=setTimeout(()=>V&&ciz(),200); });
+</script>
+</body>
+</html>

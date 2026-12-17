@@ -1,0 +1,38 @@
+name: Doluluk guncelle
+
+on:
+  schedule:
+    - cron: "15 */2 * * *"   # 2 saatte bir
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: doluluk
+  cancel-in-progress: false
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Paketler
+        run: pip install -q icalendar recurring_ical_events
+      - name: Takvimleri oku, doluluk hesapla
+        run: python doluluk/guncelle.py
+      - name: Degisiklik varsa kaydet
+        run: |
+          # Sadece saat bilgisi degistiyse kaydetme (gereksiz kayit olmasin)
+          if git diff --quiet -- doluluk/veri.json; then echo "Degisiklik yok"; exit 0; fi
+          ESKI=$(git show HEAD:doluluk/veri.json 2>/dev/null | jq -c 'del(.guncelleme)' || echo "")
+          YENI=$(jq -c 'del(.guncelleme)' doluluk/veri.json)
+          if [ "$ESKI" = "$YENI" ]; then echo "Sadece saat degisti, kaydedilmedi"; exit 0; fi
+          git config user.name "doluluk-takip"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add doluluk/veri.json
+          git commit -m "Doluluk verisi guncellendi"
+          git pull --rebase -q && git push
