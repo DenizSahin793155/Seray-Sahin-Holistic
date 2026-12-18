@@ -212,3 +212,23 @@ footer a{color:var(--altin)}
 .makale .kutu{background:var(--krem2);border-radius:18px;padding:22px 24px;margin-top:36px}
 .makale .kutu p{margin:0 0 14px;color:var(--ink)}
 .makale .uyari{font-size:14px;color:var(--soft);border-top:1px solid rgba(138,113,70,.25);padding-top:14px;margin-top:30px}
+.kaydir-ipucu{display:none;font-size:13px;color:var(--altin);margin:-8px 0 12px}
+.blog .kaydir-ipucu{color:var(--altinkoyu)}
+/* telefon: uzun listeler yana kaydirilir */
+@media(max-width:640px){
+ .kartlar,.yazilar{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 16px;scrollbar-width:none}
+ .kartlar::-webkit-scrollbar,.yazilar::-webkit-scrollbar{display:none}
+ .kart,.yazi{flex:none;width:82vw;scroll-snap-align:center}
+ .kart:hover,.yazi:hover{transform:none}
+ .kart .gs{aspect-ratio:16/10}
+ .kart.genis{width:86vw}
+ .kart h3{font-size:25px}
+ .kaydir-ipucu{display:block}
+ .hero .foto{max-width:230px}
+ .hero h1{font-size:38px}
+ .hero p{margin:14px 0 20px}
+ .rozet{margin-top:20px}
+ .mozaik{aspect-ratio:1/1;max-height:380px}
+ .baslik{margin-bottom:22px}
+ .hakkinda,.randevu{padding:48px 0}
+}

@@ -102,7 +102,7 @@ ru:{rvE:"Две комнаты · два календаря",rvB:"Онлайн-�
 }};
 // Yeni bolumlerin metinleri (TR / EN / RU). Tek sayfadaki T sozlugune eklenir.
 const EK={
-tr:{navRl:"Reels",navY:"Güzel Sözleriniz",navB:"Blog",navS:"SSS",
+tr:{ipK:"Kaydırarak tüm terapileri görün →",ipB:"Kaydırarak tüm yazıları görün →",navRl:"Reels",navY:"Güzel Sözleriniz",navB:"Blog",navS:"SSS",
  hkE:"Seray Şahin",hkB:"Ellerin dinlediği bir ritüel",
  hkP1:"Seray Şahin Holistic, Konyaaltı'nda yalnızca kadınlara hizmet veren butik bir yüz ve beden atölyesi. Her seansta tüm uygulamaları Seray Şahin kendisi yapar.",
  hkP2:"Bukkal masajdan Head Spa'ya, derin doku masajından Casmara bakımına kadar her uygulama o günkü ihtiyacınıza göre şekillenir. Acele yok; seansın süresi baştan bellidir ve o zaman tamamen size aittir.",
@@ -126,7 +126,7 @@ tr:{navRl:"Reels",navY:"Güzel Sözleriniz",navB:"Blog",navS:"SSS",
   ["Randevu nasıl alırım?","Ritüel masajlar için online takvimden boş saati seçip hemen randevu alabilirsiniz. Klasik vücut terapileri için WhatsApp'tan gün ve saat iletin, uygunluğa göre onaylıyoruz."],
   ["Seans ağrılı mı?","Bukkal masaj ve yüz uygulamaları nazik ilerler. Derin doku masajı daha güçlü dokunuşlar içerir ama her zaman sizin sınırlarınıza göre ayarlanır; seans boyunca rahatça söyleyebilirsiniz."]
  ]},
-en:{navRl:"Reels",navY:"Kind Words",navB:"Blog",navS:"FAQ",
+en:{ipK:"Swipe to see all therapies →",ipB:"Swipe to see all articles →",navRl:"Reels",navY:"Kind Words",navB:"Blog",navS:"FAQ",
  hkE:"Seray Şahin",hkB:"A ritual guided by listening hands",
  hkP1:"Seray Şahin Holistic is a boutique face and body atelier in Konyaaltı, serving women only. Every treatment is performed by Seray Şahin herself.",
  hkP2:"From buccal massage to Head Spa, from deep tissue massage to Casmara care, each session is shaped around how you feel that day. No rush: the length of your session is clear from the start, and the time is entirely yours.",
@@ -150,7 +150,7 @@ en:{navRl:"Reels",navY:"Kind Words",navB:"Blog",navS:"FAQ",
   ["How do I book?","For ritual massages, pick a free time in the online calendar and book instantly. For classic body therapies, send us your preferred day and time on WhatsApp and we confirm based on availability."],
   ["Is the session painful?","Buccal massage and facial treatments are gentle. Deep tissue massage uses stronger pressure but is always adjusted to your limits; you can tell us anytime during the session."]
  ]},
-ru:{navRl:"Reels",navY:"Отзывы",navB:"Блог",navS:"Вопросы",
+ru:{ipK:"Листайте, чтобы увидеть все процедуры →",ipB:"Листайте, чтобы увидеть все статьи →",navRl:"Reels",navY:"Отзывы",navB:"Блог",navS:"Вопросы",
  hkE:"Seray Şahin",hkB:"Ритуал, в котором руки слушают",
  hkP1:"Seray Şahin Holistic — бутик-ателье ухода за лицом и телом в Коньяалты, только для женщин. Все процедуры выполняет сама Seray Şahin.",
  hkP2:"От буккального массажа до Head Spa, от глубокого массажа тканей до ухода Casmara — каждый сеанс строится вокруг вашего самочувствия в этот день. Без спешки: длительность сеанса известна заранее, и это время принадлежит только вам.",
