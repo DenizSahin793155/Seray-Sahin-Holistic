@@ -18,14 +18,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261218b">
+<link rel="stylesheet" href="site.css?v=20261221">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"DaySpa","name":"Seray Şahin Holistic","url":"https://www.seraysahin.com/","telephone":"+905425406842","address":{"@type":"PostalAddress","streetAddress":"Kuşkavağı Mah. 556. Sk.","addressLocality":"Konyaaltı","addressRegion":"Antalya","addressCountry":"TR"},"sameAs":["https://www.instagram.com/seraysahin.holistic/"]}</script>
 </head>
 <body>
 <header><div class="w">
   <a href="#ust" aria-label="Seray Şahin"><img src="img/logo.png" alt="Seray Şahin" width="77" height="60"></a>
   <nav>
-    <span class="menu"><a href="#hizmetler" data-t="navH">Hizmetler</a><a href="#reels" data-t="navRl">Reels</a><a href="#guzel-sozler" data-t="navY">Güzel Sözleriniz</a><a href="#blog" data-t="navB">Blog</a><a href="#sss" data-t="navS">SSS</a><a href="#iletisim" data-t="navI">İletişim</a></span>
+    <span class="menu"><a href="#hizmetler" data-t="navH">Hizmetler</a><a href="#reels" data-t="navRl">Reels</a><a href="#guzel-sozler" data-t="navY">Güzel Sözleriniz</a><a href="#hediye" data-t="navHd">Hediye Kartı</a><a href="#blog" data-t="navB">Blog</a><a href="#sss" data-t="navS">SSS</a><a href="#iletisim" data-t="navI">İletişim</a></span>
     <a class="ig" href="https://www.instagram.com/seraysahin.holistic/" target="_blank" rel="noopener" aria-label="Instagram @seraysahin.holistic" title="@seraysahin.holistic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
     <a class="ig" href="https://wa.me/905425406842" target="_blank" rel="noopener" aria-label="WhatsApp 0542 540 68 42" title="WhatsApp"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 19.8l1.1-3.9A8.3 8.3 0 1 1 8.4 19l-4.2.8z"/><path d="M9.2 8.3c.2-.4.5-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .4-.1.6l-.4.5c-.1.1-.1.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.4.1.5-.1l.5-.6c.1-.2.4-.2.6-.1l1.4.6c.2.1.3.3.3.5v.4c0 .3-.1.6-.4.8-.5.4-1.2.6-1.9.4-2.1-.6-3.9-2.3-4.7-4.3-.3-.7-.2-1.5.2-2.1z" fill="currentColor" stroke="none"/></svg></a>
     <div class="dil" role="group" aria-label="Dil / Language / Язык"><button type="button" data-l="tr">TR</button><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></div>
@@ -61,11 +61,26 @@
   </div>
 </div></section>
 
+<section class="turist" id="turist" hidden><div class="w">
+  <div>
+    <div class="etiket" data-t="tuE"></div>
+    <h2 data-t="tuB"></h2>
+    <p data-t="tuP"></p>
+    <ul class="artilar" id="tuListe"></ul>
+  </div>
+  <div class="tu-btn">
+    <a class="btn" href="#randevu" data-t="tuA"></a>
+    <a class="btn ac" id="tuWa" href="https://wa.me/905425406842" target="_blank" rel="noopener" data-t="tuW">WhatsApp</a>
+    <a class="btn ac" href="https://www.google.com/maps/search/?api=1&query=Ku%C5%9Fkava%C4%9F%C4%B1+Mah.+556.+Sk.+Konyaalt%C4%B1+Antalya" target="_blank" rel="noopener" data-t="tuH"></a>
+  </div>
+</div></section>
+
 <section class="koyu" id="hizmetler"><div class="w">
   <div class="baslik">
     <h2 data-t="hzB">Öne Çıkan Terapiler</h2>
     <p data-t="hzP"></p>
   </div>
+  <div class="ihtiyac"><span class="ih-l" data-t="ihL">Neye ihtiyacınız var?</span><div class="ih-liste" id="ihListe"></div></div>
   <p class="kaydir-ipucu" data-t="ipK">Kaydırarak tüm terapileri görün →</p>
   <div class="kartlar" id="kartlar"></div>
   <p class="not" data-t="not"></p>
@@ -84,6 +99,15 @@
     <p data-t="hkP2"></p>
     <ul class="artilar"><li data-t="hk1"></li><li data-t="hk2"></li><li data-t="hk3"></li></ul>
   </div>
+</div></section>
+
+<section class="ilk" id="ilk-seans"><div class="w">
+  <div class="baslik tek">
+    <div class="etiket" data-t="ilE"></div>
+    <h2 data-t="ilB"></h2>
+  </div>
+  <ol class="adimlar" id="ilListe"></ol>
+  <a class="klink2" href="blog/ilk-seans-oncesi.html" data-t="ilA"></a>
 </div></section>
 
 <section class="reels" id="reels"><div class="w">
@@ -112,6 +136,16 @@
     <button class="ok sag" type="button" aria-label="Sonraki" data-k="ysRay" data-y="1">›</button>
   </div>
 </section>
+
+<section class="hediye" id="hediye"><div class="w">
+  <figure><img src="img/hediye-karti.webp" alt="Seray Şahin Holistic Hediye Kartı" loading="lazy" width="1000" height="709"></figure>
+  <div>
+    <div class="etiket" data-t="hdE"></div>
+    <h2 data-t="hdB"></h2>
+    <p data-t="hdP"></p>
+    <a class="btn" id="hdBtn" href="https://wa.me/905425406842" target="_blank" rel="noopener" data-t="hdA"></a>
+  </div>
+</div></section>
 
 <section class="anket" id="anket"><div class="w">
   <div class="yan">
@@ -167,6 +201,7 @@
   <span><a href="https://www.instagram.com/seraysahin.holistic/" target="_blank" rel="noopener">@seraysahin.holistic</a> · <a href="https://wa.me/905425406842" target="_blank" rel="noopener">WhatsApp</a></span>
 </div></footer>
 <a class="wa-sabit" href="https://wa.me/905425406842" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 19.8l1.1-3.9A8.3 8.3 0 1 1 8.4 19l-4.2.8z"/><path d="M9.2 8.3c.2-.4.5-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .4-.1.6l-.4.5c-.1.1-.1.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.4.1.5-.1l.5-.6c.1-.2.4-.2.6-.1l1.4.6c.2.1.3.3.3.5v.4c0 .3-.1.6-.4.8-.5.4-1.2.6-1.9.4-2.1-.6-3.9-2.3-4.7-4.3-.3-.7-.2-1.5.2-2.1z" fill="currentColor" stroke="none"/></svg></a>
-<script src="site.js?v=20261218b"></script>
+<nav class="alt-cubuk" aria-label="Hızlı randevu"><a class="btn" href="#randevu" data-t="navR">Randevu al</a><a class="btn ac" href="https://wa.me/905425406842" target="_blank" rel="noopener">WhatsApp</a></nav>
+<script src="site.js?v=20261221"></script>
 </body>
 </html>

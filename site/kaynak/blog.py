@@ -78,7 +78,7 @@ def sayfa(f, b, g, o, govde):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=20261218">
+<link rel="stylesheet" href="../site.css?v=20261221">
 </head>
 <body>
 <header><div class="w">
@@ -94,6 +94,7 @@ def sayfa(f, b, g, o, govde):
   <p class="uyari">Bu yazı genel bilgilendirme amaçlıdır; tıbbi tanı ya da tedavi yerine geçmez. Sağlık sorunlarınız için doktorunuza danışın.</p>
 </main>
 <footer><div class="w"><span>© 2026 Seray Şahin Holistic · Şifa · Denge · Arınma</span><span><a href="https://www.instagram.com/seraysahin.holistic/" target="_blank" rel="noopener">@seraysahin.holistic</a></span></div></footer>
+<nav class="alt-cubuk" aria-label="Hızlı randevu"><a class="btn" href="../index.html#randevu">Randevu al</a><a class="btn ac" href="https://wa.me/905425406842" target="_blank" rel="noopener">WhatsApp</a></nav>
 </body>
 </html>
 """

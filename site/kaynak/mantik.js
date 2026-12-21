@@ -1,5 +1,5 @@
 const QS=[["sorun",1],["hizmet",1],["sure",0],["siklik",0],["saat",1],["merak",1],["yer",0]];
-for(const l of Object.keys(T)){Object.assign(T[l],EK[l]);T[l].hz.splice(6,0,...EKHZ[l]);T[l].ekstra=[];}
+for(const l of Object.keys(T)){Object.assign(T[l],EK[l]);T[l].hz.splice(6,0,...EKHZ[l]);T[l].ekstra=[];Object.assign(T[l],EK2[l]);}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const form=$('form'),btn=$('gonderBtn'),hata=$('hata');
@@ -27,7 +27,13 @@ function uygula(l){
   $('soru').placeholder=d.soruPh;
   $('klasikBtn').href=WA+"?text="+encodeURIComponent(d.rv2M);
   let gi=0;
-  $('kartlar').innerHTML=d.hz.map(h=>{const g=h[4]?'':HZIMG[gi++];return `<article class="kart${h[4]?' genis':''}">${g?`<div class="gs"><img src="img/${g}.webp" alt="${esc(h[0])}" loading="lazy"></div>`:''}<div class="ic"><div class="ust"><h3>${esc(h[0])}</h3><span class="sure">${esc(h[1])}</span></div><p>${esc(h[2])}</p>${h[6]?`<p class="damga">${esc(h[6])}</p>`:''}<ul>${h[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${h[4]?`<a class="klink" href="${WA}?text=${encodeURIComponent(h[5])}" target="_blank" rel="noopener">${esc(h[4])}</a>`:''}</div></article>`}).join('');
+  $('kartlar').innerHTML=d.hz.map((h,i)=>{const g=h[4]?'':HZIMG[gi++];return `<article class="kart${h[4]?' genis':''}">${g?`<div class="gs"><img src="img/${g}.webp" alt="${esc(h[0])}" loading="lazy"></div>`:''}<div class="ic"><div class="ust"><h3>${esc(h[0])}</h3><span class="sure">${esc(h[1])}</span></div><p>${esc(h[2])}</p>${h[6]?`<p class="damga">${esc(h[6])}</p>`:''}<ul>${h[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${h[4]?`<a class="klink" href="${WA}?text=${encodeURIComponent(h[5])}" target="_blank" rel="noopener">${esc(h[4])}</a>`:''}${TSLUG[i]?`<a class="detay" href="terapiler/${TSLUG[i]}.html">${esc(d.hzD)}</a>`:''}</div></article>`}).join('');
+  $('ihListe').innerHTML=d.ih.map(([a,n])=>`<button type="button" class="ih" data-n="${n}">${esc(a)}</button>`).join('');
+  $('ilListe').innerHTML=d.il.map(([b,a])=>`<li><h3>${esc(b)}</h3><p>${esc(a)}</p></li>`).join('');
+  $('tuListe').innerHTML=d.tu.map(x=>`<li>${esc(x)}</li>`).join('');
+  $('turist').hidden=L==='tr';
+  $('tuWa').href=WA+"?text="+encodeURIComponent(d.tuM||'');
+  $('hdBtn').href=WA+"?text="+encodeURIComponent(d.hdM);
   const sec=[...form.querySelectorAll('#sorular input:checked')].map(i=>i.name+'|'+i.dataset.i);
   $('sorular').innerHTML=QS.map(([id,cok])=>`<fieldset><legend>${esc(d.q[id][0])}${cok?`<small>${esc(d.coklu)}</small>`:''}</legend><div class="secenek">${opts(d,id).map((o,i)=>`<label class="ch"><input type="${cok?'checkbox':'radio'}" name="${id}" data-i="${i}" value="${esc(o)}"${sec.includes(id+'|'+i)?' checked':''}>${esc(o)}</label>`).join('')}</div></fieldset>`).join('');
   $('ssListe').innerHTML=d.ss.map(([s,c])=>`<details><summary>${esc(s)}</summary><p>${esc(c)}</p></details>`).join('');
@@ -35,6 +41,10 @@ function uygula(l){
   $('ysRay').innerHTML=YS.map(([m,k,c])=>`<figure class="ys"><q>${esc(m)}</q><figcaption class="kim">${esc(k)}</figcaption>${c?`<div class="cev"><b>${esc(d.ysCev)}</b>${esc(c)}</div>`:''}</figure>`).join('');
   hata.textContent='';guncelle();
 }
+// Ihtiyac etiketi: ilgili karta git
+$('ihListe').addEventListener('click',e=>{const b=e.target.closest('.ih');if(!b)return;const k=$('kartlar').children[+b.dataset.n];if(!k)return;
+  const r=$('kartlar');if(r.scrollWidth>r.clientWidth+4){r.scrollTo({left:r.scrollLeft+k.getBoundingClientRect().left-r.getBoundingClientRect().left-(r.clientWidth-k.offsetWidth)/2,behavior:'smooth'});r.scrollIntoView({behavior:'smooth',block:'center'});}else k.scrollIntoView({behavior:'smooth',block:'center'});
+  k.classList.remove('vurgu');void k.offsetWidth;k.classList.add('vurgu');});
 // Reels
 $('rlRay').innerHTML=RL.map(([f,b,u])=>`<div class="rl"><video src="reels/${f}.mp4" poster="reels/${f}.jpg" preload="none" playsinline loop></video><button class="oynat" type="button" aria-label="${esc(b)}"><span class="dai"><svg viewBox="0 0 24 24" width="26" height="26" fill="#3F4636" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button><div class="ad">${esc(b)}</div><a class="iglink" href="${u}" target="_blank" rel="noopener" aria-label="Instagram">${IGSVG}</a></div>`).join('');
 for(const k of document.querySelectorAll('.rl')){
