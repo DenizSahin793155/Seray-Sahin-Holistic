@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memnuniyet Anketi | Seray Şahin Holistic</title>
+<meta name="description" content="Seansınız nasıl geçti? Seray Şahin Holistic danışanları için 1-5 puanlı kısa memnuniyet anketi.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Seansınız nasıl geçti? · Seray Şahin Holistic">
+<meta property="og:description" content="10 kısa cümle, yaklaşık 2 dakika. İsim yazmanız gerekmez.">
+<meta property="og:image" content="https://seraysahin.com/img/paylasim.jpg">
+<link rel="canonical" href="https://seraysahin.com/memnuniyet.html">
+<meta name="theme-color" content="#3F4636">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=20261221">
+<style>
+.mem{max-width:720px;margin:0 auto;padding:40px 20px 72px}
+.mem h1{font-size:clamp(38px,6vw,54px);color:var(--zeytin)}
+.mem .giris{color:var(--soft);margin:14px 0 22px}
+.olcek{position:sticky;top:77px;z-index:10;background:var(--krem);padding:12px 0;margin-bottom:12px}
+.olcek p{margin:0 0 8px;font-size:15px;color:var(--ink)}
+.olcek p.uyar{color:#9b3b2e}
+.cizgi{height:4px;border-radius:4px;background:rgba(63,70,54,.15);overflow:hidden}
+.cizgi i{display:block;height:100%;width:0;background:var(--altinkoyu);transition:width .3s}
+.mem legend{font-size:24px;margin-bottom:0;scroll-margin-top:170px}
+.puan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.puan label{position:relative;display:grid;place-items:center;height:52px;border:1px solid rgba(63,70,54,.28);border-radius:14px;font:500 19px Jost,sans-serif;color:var(--zeytin);cursor:pointer;transition:background .15s,color .15s;user-select:none}
+.puan input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.puan label:has(input:checked){background:var(--zeytin);border-color:var(--zeytin);color:var(--krem)}
+.puan label:focus-within{outline:2px solid var(--altinkoyu);outline-offset:3px}
+.uclar{display:flex;justify-content:space-between;gap:16px;font-size:13.5px;color:var(--soft);margin-top:6px}
+.uclar span:last-child{text-align:right}
+fieldset.eksik .puan label{border-color:#9b3b2e}
+.izin{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--soft);cursor:pointer}
+.izin input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--zeytin)}
+.tuzak{position:absolute;left:-9999px}
+.bitti{background:#fff;border:1px solid rgba(138,113,70,.22);border-radius:20px;padding:40px 26px;text-align:center}
+.bitti h2:focus{outline:none}
+.bitti p{color:var(--soft);max-width:32em;margin:14px auto 24px}
+.gonder .btn[disabled]{opacity:.6;cursor:default}
+[hidden]{display:none!important}
+footer{padding-bottom:30px}
+@media(max-width:560px){.mem{padding:26px 16px 56px}.olcek{top:65px}.mem legend{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a href="index.html" aria-label="Seray Şahin"><img src="img/logo.png" alt="Seray Şahin" width="77" height="60"></a>
+  <nav><div class="dil" role="group" aria-label="Dil / Language / Язык"><button type="button" data-l="tr">TR</button><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></div></nav>
+</div></header>
+<main class="mem">
+  <div id="anketAlani">
+    <h1 data-t="baslik"></h1>
+    <p class="giris" data-t="giris"></p>
+    <div class="olcek"><p id="olcek" data-t="olcek" role="status"></p><div class="cizgi" aria-hidden="true"><i id="cizgi"></i></div></div>
+    <form id="form" novalidate>
+      <div id="sorular" style="display:grid;gap:30px"></div>
+      <fieldset><legend><label for="yorum" data-t="yorum"></label><small data-t="istege"></small></legend><textarea id="yorum" maxlength="1000"></textarea></fieldset>
+      <label class="izin" id="izinAlani" hidden><input type="checkbox" id="izin"><span data-t="izin"></span></label>
+      <div class="tuzak" aria-hidden="true"><label>Web <input type="text" id="web" tabindex="-1" autocomplete="off"></label></div>
+      <div class="gonder">
+        <div class="hata" id="hata" role="alert"></div>
+        <button class="btn" id="gonder" type="submit" data-t="gonder"></button>
+        <small data-t="gizlilik"></small>
+      </div>
+    </form>
+  </div>
+  <div class="bitti" id="bitti" hidden>
+    <h2 id="bittiB" tabindex="-1" data-t="tesB"></h2>
+    <p data-t="tesP"></p>
+    <a class="btn" href="index.html" data-t="tesA"></a>
+  </div>
+</main>
+<footer><div class="w"><span>© 2026 Seray Şahin Holistic</span><span><a href="https://www.instagram.com/seraysahin.holistic/" target="_blank" rel="noopener">@seraysahin.holistic</a> · <a href="https://wa.me/905425406842" target="_blank" rel="noopener">WhatsApp</a></span></div></footer>
+<script src="memnuniyet.js?v=20261224"></script>
+</body>
+</html>
